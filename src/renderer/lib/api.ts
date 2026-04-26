@@ -2,6 +2,11 @@ const API_URL =
   (import.meta.env.VITE_API_URL as string | undefined) ??
   "https://api.5.161.52.206.sslip.io";
 
+import { getDataSource } from "./dataSource";
+import * as m from "./mockApi";
+
+const isMock = () => getDataSource() === "mock";
+
 export interface MainResponse<T> {
   message: string;
   data: T;
@@ -166,35 +171,49 @@ export async function tryApiFetch<T>(path: string, init?: RequestInit): Promise<
 }
 
 export const listChampions = (page = 1, pageSize = 200) =>
-  apiFetch<PaginatedResponse<Champion>>(`/api/champions?page=${page}&pageSize=${pageSize}`);
+  isMock()
+    ? m.mockListChampions(page, pageSize)
+    : apiFetch<PaginatedResponse<Champion>>(`/api/champions?page=${page}&pageSize=${pageSize}`);
 
 export const lookupChampionByKey = (riotKey: string) =>
-  tryApiFetch<Champion>(`/api/champions/by-key/${encodeURIComponent(riotKey)}`);
+  isMock()
+    ? m.mockLookupChampionByKey(riotKey)
+    : tryApiFetch<Champion>(`/api/champions/by-key/${encodeURIComponent(riotKey)}`);
 
 export const listSoloMatchupGuides = (page = 1, pageSize = 50) =>
-  apiFetch<PaginatedResponse<SoloMatchupGuideListItem>>(
-    `/api/solo-matchup-guides?page=${page}&pageSize=${pageSize}`,
-  );
+  isMock()
+    ? m.mockListSoloMatchupGuides(page, pageSize)
+    : apiFetch<PaginatedResponse<SoloMatchupGuideListItem>>(
+        `/api/solo-matchup-guides?page=${page}&pageSize=${pageSize}`,
+      );
 
 export const viewSoloMatchupGuide = (id: string) =>
-  apiFetch<SoloMatchupGuideView>(`/api/solo-matchup-guides/${id}`);
+  isMock()
+    ? m.mockViewSoloMatchupGuide(id)
+    : apiFetch<SoloMatchupGuideView>(`/api/solo-matchup-guides/${id}`);
 
 export const lookupSoloMatchupGuide = (
   championRiotKey: string,
   enemyChampionRiotKey: string,
   role: string,
 ) =>
-  tryApiFetch<SoloMatchupGuideView>(
-    `/api/solo-matchup-guides/by-matchup?championRiotKey=${encodeURIComponent(championRiotKey)}&enemyChampionRiotKey=${encodeURIComponent(enemyChampionRiotKey)}&role=${encodeURIComponent(role)}`,
-  );
+  isMock()
+    ? m.mockLookupSoloMatchupGuide(championRiotKey, enemyChampionRiotKey, role)
+    : tryApiFetch<SoloMatchupGuideView>(
+        `/api/solo-matchup-guides/by-matchup?championRiotKey=${encodeURIComponent(championRiotKey)}&enemyChampionRiotKey=${encodeURIComponent(enemyChampionRiotKey)}&role=${encodeURIComponent(role)}`,
+      );
 
 export const listBotLaneMatchupGuides = (page = 1, pageSize = 50) =>
-  apiFetch<PaginatedResponse<BotLaneMatchupGuideListItem>>(
-    `/api/bot-lane-matchup-guides?page=${page}&pageSize=${pageSize}`,
-  );
+  isMock()
+    ? m.mockListBotLaneMatchupGuides(page, pageSize)
+    : apiFetch<PaginatedResponse<BotLaneMatchupGuideListItem>>(
+        `/api/bot-lane-matchup-guides?page=${page}&pageSize=${pageSize}`,
+      );
 
 export const viewBotLaneMatchupGuide = (id: string) =>
-  apiFetch<BotLaneMatchupGuideView>(`/api/bot-lane-matchup-guides/${id}`);
+  isMock()
+    ? m.mockViewBotLaneMatchupGuide(id)
+    : apiFetch<BotLaneMatchupGuideView>(`/api/bot-lane-matchup-guides/${id}`);
 
 export const lookupBotLaneMatchupGuide = (
   allyAdcRiotKey: string,
@@ -202,7 +221,14 @@ export const lookupBotLaneMatchupGuide = (
   enemyAdcRiotKey: string,
   enemySupportRiotKey: string,
 ) =>
-  tryApiFetch<BotLaneMatchupGuideView>(
-    `/api/bot-lane-matchup-guides/by-matchup?allyAdcRiotKey=${encodeURIComponent(allyAdcRiotKey)}&allySupportRiotKey=${encodeURIComponent(allySupportRiotKey)}&enemyAdcRiotKey=${encodeURIComponent(enemyAdcRiotKey)}&enemySupportRiotKey=${encodeURIComponent(enemySupportRiotKey)}`,
-  );
+  isMock()
+    ? m.mockLookupBotLaneMatchupGuide(
+        allyAdcRiotKey,
+        allySupportRiotKey,
+        enemyAdcRiotKey,
+        enemySupportRiotKey,
+      )
+    : tryApiFetch<BotLaneMatchupGuideView>(
+        `/api/bot-lane-matchup-guides/by-matchup?allyAdcRiotKey=${encodeURIComponent(allyAdcRiotKey)}&allySupportRiotKey=${encodeURIComponent(allySupportRiotKey)}&enemyAdcRiotKey=${encodeURIComponent(enemyAdcRiotKey)}&enemySupportRiotKey=${encodeURIComponent(enemySupportRiotKey)}`,
+      );
 

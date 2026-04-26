@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Plus, Pencil, Trash2, Database, FlaskConical } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionDivider from "../components/SectionDivider";
 import Card, { EmptyState, Pill } from "../components/Card";
@@ -10,6 +10,12 @@ import {
   type SoloMatchupGuideListItem,
   type BotLaneMatchupGuideListItem,
 } from "../lib/api";
+import {
+  getDataSource,
+  setDataSource,
+  subscribeDataSource,
+  type DataSource,
+} from "../lib/dataSource";
 import { useAsync } from "../lib/useAsync";
 import Loading from "../components/Loading";
 
@@ -17,6 +23,16 @@ type Tab = "solo" | "botlane";
 
 export default function AdminPage() {
   const [tab, setTab] = useState<Tab>("solo");
+  const [source, setSource] = useState<DataSource>(getDataSource());
+
+  useEffect(() => subscribeDataSource(setSource), []);
+
+  const switchSource = (next: DataSource) => {
+    if (next === source) return;
+    setDataSource(next);
+    // Forçar reload para invalidar caches dos hooks (useAsync, etc).
+    window.location.reload();
+  };
 
   return (
     <div className="space-y-10">
@@ -28,6 +44,8 @@ export default function AdminPage() {
       />
 
       <SectionDivider />
+
+      <DataSourceCard source={source} onChange={switchSource} />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Tabs<Tab>
@@ -46,6 +64,103 @@ export default function AdminPage() {
 
       {tab === "solo" ? <SoloList /> : <BotList />}
     </div>
+  );
+}
+
+function DataSourceCard({
+  source,
+  onChange,
+}: {
+  source: DataSource;
+  onChange: (next: DataSource) => void;
+}) {
+  return (
+    <Card>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          {source === "mock" ? (
+            <FlaskConical className="w-4 h-4 text-red-500" strokeWidth={1.5} />
+          ) : (
+            <Database className="w-4 h-4 text-red-500" strokeWidth={1.5} />
+          )}
+          <div>
+            <div className="flex items-center gap-2">
+              <h3
+                style={{
+                  fontFamily: "var(--font-headline)",
+                  fontWeight: 700,
+                  fontSize: 14,
+                  textTransform: "uppercase",
+                  color: "#fff",
+                }}
+              >
+                Fonte de dados
+              </h3>
+              <Pill tone={source === "mock" ? "neutral" : "red"}>
+                {source === "mock" ? "MOCK" : "API"}
+              </Pill>
+            </div>
+            <p
+              style={{
+                fontSize: 11,
+                color: "var(--neutral-500)",
+                marginTop: 2,
+                lineHeight: 1.5,
+              }}
+            >
+              {source === "mock"
+                ? "Dados locais embarcados. Útil para dev offline e demos."
+                : "Conectado ao backend de produção (ou VITE_API_URL)."}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex gap-1.5">
+          <SourceButton
+            label="Usar API"
+            active={source === "api"}
+            onClick={() => onChange("api")}
+          />
+          <SourceButton
+            label="Ver mock"
+            active={source === "mock"}
+            onClick={() => onChange("mock")}
+          />
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function SourceButton({
+  label,
+  active,
+  onClick,
+}: {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      style={{
+        padding: "0 14px",
+        height: 32,
+        fontSize: 11,
+        fontWeight: 700,
+        background: active ? "var(--red-600)" : "var(--neutral-800)",
+        color: active ? "#000" : "var(--neutral-400)",
+        border: `1px solid ${active ? "var(--red-600)" : "var(--neutral-700)"}`,
+        borderRadius: "var(--radius-sm)",
+        cursor: active ? "default" : "pointer",
+        fontFamily: "var(--font-body)",
+        textTransform: "uppercase",
+        letterSpacing: "0.06em",
+      }}
+    >
+      {label}
+    </button>
   );
 }
 

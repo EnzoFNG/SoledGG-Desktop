@@ -1,0 +1,1039 @@
+{
+  "patch": "14.21",
+  "solo": [
+    {
+      "id": "g-darius-vs-garen-top",
+      "champion": "Darius",
+      "enemy": "Garen",
+      "role": "Top",
+      "difficulty": 2,
+      "winRate": 0.523,
+      "pickRate": 0.092,
+      "isReviewedByExpert": true,
+      "summary": "Matchup de força bruta no top lane. Quem chegar antes ao nível 2 e segurar a wave ganha a prioridade. Darius vence trades estendidos graças ao Hemorrhage, mas precisa respeitar o silêncio do Garen.",
+      "overlaySummary": "Force level 2 primeiro. Trade longo é seu. Cuidado com Q (silêncio) do Garen — não dê pull dentro dele.",
+      "tips": [
+        "Empurre a primeira wave para chegar no nível 2 antes do Garen.",
+        "Use Q na borda externa para maximizar dano e cura.",
+        "Não use pull (E) quando o Q dele estiver disponível: ele cancela com silêncio."
+      ],
+      "build": {
+        "starter": ["doransShield"],
+        "core": ["stridebreaker", "blackCleaver", "sterak"],
+        "boots": "bootsPlated",
+        "situational": ["deathDance", "sundered", "thornmail", "guardianAngel"],
+        "summoners": ["flash", "ghost"],
+        "skillPriority": ["Q", "E", "W"],
+        "skillOrder": ["Q", "W", "E", "Q", "Q", "R", "Q", "W", "Q", "W", "R", "W", "W", "E", "E", "R", "E", "E"],
+        "winRate": 0.531,
+        "matches": 18420
+      },
+      "runes": {
+        "primaryTree": "Precision",
+        "primary": ["conqueror", "triumph", "legendAlacrity", "lastStand"],
+        "secondaryTree": "Resolve",
+        "secondary": ["secondWind", "unflinching"],
+        "shards": ["Adaptive Force", "Adaptive Force", "Health"],
+        "winRate": 0.534,
+        "matches": 14210
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "Sequências de trade que aplicam 5 stacks de Hemorrhage rapidamente.",
+          "bullets": [
+            "Auto -> Q (borda) -> auto: trade básico mantendo dano e cura.",
+            "E (pull) -> auto -> Q -> auto -> W: garante 5 stacks e Noxian Guillotine reset.",
+            "Ghost + W + auto -> R: execute em condições de kill."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "O que priorizar e como se comportar a cada nível.",
+          "bullets": [
+            "Nível 1: pegue Q, fique perto da torre, deixe a wave vir.",
+            "Nível 2: pegue W, force trade com Q+W para empurrar Garen.",
+            "Nível 3: E disponível — você ganha trade longo, mas evite pull no Q dele.",
+            "Nível 4-5: maximize Q. Pressione enquanto tiver prioridade.",
+            "Nível 6: R disponível, abuse de execute pós 5 stacks.",
+            "Nível 7-9: maximize E (cooldown reduzido). Comece a pensar em TP/herald.",
+            "Nível 10-12: rotacione com Stridebreaker pronto. Ajude jungle.",
+            "Nível 13-15: maximize W. Procure flanks com Ghost + R.",
+            "Nível 16-18: você é a frontline-tank-DPS. Engaje em quem está fora de posição."
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "phaseType": "early-behind",
+          "title": "Early Game — Atrás",
+          "description": "Garen empurrou primeiro ou conseguiu pick. Foque em sobreviver e farmar sob torre.",
+          "keyPoints": [
+            "Use Q apenas para last hit, na borda externa para curar.",
+            "Peça ajuda da jungle só se houver controle ward próximo.",
+            "Compre Doran's Shield extra ao recall se ele tiver Conqueror."
+          ],
+          "commonMistakes": ["Tentar all-in sem ulti.", "Walkar sem visão no rio."],
+          "comboSequence": "Q (borda) -> auto",
+          "itemTip": "Recall com 900g para Phage + boots.",
+          "sortOrder": 10
+        },
+        {
+          "phaseType": "early-even",
+          "title": "Early Game — Igual",
+          "description": "Lane equilibrada. Procure trades curtos sempre que o E (silêncio) do Garen estiver em cooldown.",
+          "keyPoints": [
+            "Conte os cooldowns: Q dele tem 8s, E (giro) 9s.",
+            "Force trade após ele usar Q no minion.",
+            "Use ward profundo no tribush quando empurrar."
+          ],
+          "commonMistakes": ["Empurrar sem visão pós nível 6.", "Subestimar dano do Justiça do Garen."],
+          "comboSequence": "Auto -> Q -> auto -> E (se ele usou Q)",
+          "itemTip": "Stridebreaker primeiro para waveclear + gap close.",
+          "sortOrder": 11
+        },
+        {
+          "phaseType": "early-ahead",
+          "title": "Early Game — À Frente",
+          "description": "Você venceu o nível 2 ou matou. Aplique pressão constante e snowball.",
+          "keyPoints": [
+            "Dive sob torre vale a pena se ele estiver com <50% de HP e sem Flash.",
+            "Solicite Herald assim que tiver pressão.",
+            "Use TP para flanks no bot se sua wave estiver pushada."
+          ],
+          "commonMistakes": ["Roubar farm da jungle desnecessariamente.", "Ignorar visão no nash pit."],
+          "comboSequence": "Ghost + E -> auto -> Q -> auto -> W -> R",
+          "itemTip": "Compre Phage + Cleaver longsword ASAP para snowball.",
+          "sortOrder": 12
+        },
+        {
+          "phaseType": "mid-behind",
+          "title": "Mid Game — Atrás",
+          "description": "Você está sem itens core. Foque em TP plays e split push seguro.",
+          "keyPoints": [
+            "Não force 1v1 contra Garen com Conqueror full.",
+            "Use TP para teamfights — sua presença vale mais que farm.",
+            "Compre Plated Steelcaps cedo."
+          ],
+          "commonMistakes": ["Split sem TP.", "Engajar 1v1 sem ulti."],
+          "sortOrder": 20
+        },
+        {
+          "phaseType": "mid-even",
+          "title": "Mid Game — Igual",
+          "description": "Rotacione para drake/herald. Você é uma forte presença em fights agrupadas.",
+          "keyPoints": [
+            "Espere o engage da equipe — você é segundo a entrar.",
+            "Procure picks com Ghost + E nas laterais.",
+            "Mantenha 5 stacks na frontline inimiga sempre que possível."
+          ],
+          "commonMistakes": ["Engajar sozinho sem visão.", "Ulti em alvo errado."],
+          "sortOrder": 21
+        },
+        {
+          "phaseType": "mid-ahead",
+          "title": "Mid Game — À Frente",
+          "description": "Faça calls. Sua bola de neve dita o ritmo do jogo.",
+          "keyPoints": [
+            "Force teamfights em objetivos.",
+            "Side lane com TP up é a melhor opção se inimigos respeitarem sua prio.",
+            "Você pode 1v2 contra junglers sem CC pesado."
+          ],
+          "commonMistakes": ["Greed em torres sem visão.", "Não vender Doran's Shield ao chegar no item 4."],
+          "sortOrder": 22
+        },
+        {
+          "phaseType": "late-behind",
+          "title": "Late Game — Atrás",
+          "description": "Sua única chance é peel + frontline. Não morra sozinho.",
+          "keyPoints": [
+            "Compre Guardian Angel ou Sterak's defensivamente.",
+            "Não inicie — espere engage e siga.",
+            "Marque visão no Baron para evitar pick."
+          ],
+          "commonMistakes": ["Tentar split com 0 prio.", "Tomar engage isolado."],
+          "sortOrder": 30
+        },
+        {
+          "phaseType": "late-even",
+          "title": "Late Game — Igual",
+          "description": "Frontline confiável. Mantenha posição e procure flanks com Ghost.",
+          "keyPoints": [
+            "Em fights de 5v5, vá em quem estiver mais a frente da backline deles.",
+            "Stack Hemorrhage no carry inimigo antes do all-in.",
+            "Use ulti para reset se conseguir kill."
+          ],
+          "commonMistakes": ["Iniciar errado.", "Esquecer que Garen tem true damage no R."],
+          "sortOrder": 31
+        },
+        {
+          "phaseType": "late-ahead",
+          "title": "Late Game — À Frente",
+          "description": "Você dita as fights. Fechar o jogo em 35 minutos é prioridade.",
+          "keyPoints": [
+            "Force Baron com prio top.",
+            "Engaje em qualquer pick que aparecer no mapa.",
+            "Não dê espaço para Garen escalar de tank."
+          ],
+          "commonMistakes": ["Esticar em base inimiga sem visão.", "Esquecer de rotacionar para defender torres."],
+          "sortOrder": 32
+        }
+      ]
+    },
+    {
+      "id": "g-fiora-vs-sett-top",
+      "champion": "Fiora",
+      "enemy": "Sett",
+      "role": "Top",
+      "difficulty": 4,
+      "winRate": 0.501,
+      "pickRate": 0.061,
+      "isReviewedByExpert": true,
+      "summary": "Sett é forte em trade curto, Fiora em trade prolongado e split. Foque em parar (W) o soco do Sett e abusar de Vitals laterais.",
+      "overlaySummary": "Pare W no soco do Sett. Side lane é seu. Não trade em low HP — Sett ulta e mata.",
+      "tips": [
+        "Riposte (W) o W do Sett (soco verdadeiro) — é a janela de virar a lane.",
+        "Não fique com baixa vida: ulti do Sett executa baseado em HP perdido.",
+        "Após item 1, dê side lane e force 1v1 com TP up."
+      ],
+      "build": {
+        "starter": ["doransBlade"],
+        "core": ["triforce", "sundered", "deathDance"],
+        "boots": "bootsPlated",
+        "situational": ["bloodthirster", "guardianAngel", "ravenousHydra"],
+        "summoners": ["flash", "teleport"],
+        "skillPriority": ["Q", "E", "W"],
+        "skillOrder": ["Q", "E", "W", "Q", "Q", "R", "Q", "E", "Q", "E", "R", "E", "E", "W", "W"],
+        "winRate": 0.508,
+        "matches": 9320
+      },
+      "runes": {
+        "primaryTree": "Precision",
+        "primary": ["conqueror", "triumph", "legendAlacrity", "lastStand"],
+        "secondaryTree": "Resolve",
+        "secondary": ["secondWind", "overgrowth"],
+        "shards": ["Adaptive Force", "Adaptive Force", "Health"],
+        "winRate": 0.512,
+        "matches": 7100
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "Como aplicar Vitals e usar Riposte com timing.",
+          "bullets": [
+            "Q lateral -> auto -> Q de volta: 2 Vitals em 1 troca.",
+            "W no soco real do Sett (W ele): atordoa e vira a trade.",
+            "R + E + auto: execute com 4 Vitals."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Como progredir em cada nível.",
+          "bullets": [
+            "Nível 1: pegue Q, mate 1 Vital pra cura/MS.",
+            "Nível 2: E disponível — não force trade ainda contra Sett.",
+            "Nível 3: W up — agora você pode parar o soco.",
+            "Nível 4-5: trade só após Sett usar Q.",
+            "Nível 6: R + Vitals = pressão real, force fight com TP up.",
+            "Nível 7-9: max E, gap close mais frequente.",
+            "Nível 10-12: side lane forte. Ignore teamfights se 1v1 for vitorioso.",
+            "Nível 13-15: max W, parry mais frequente.",
+            "Nível 16-18: dueling rei. Force splits e pickoffs."
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "phaseType": "early-behind",
+          "title": "Early Game — Atrás",
+          "description": "Sett venceu trade. Farme com Q em low risk.",
+          "keyPoints": ["Não tome trade até item 1.", "Compre Cloth Armor extra.", "Use TP defensivo."],
+          "commonMistakes": ["Walkar pra Q sem cancelar Vital."],
+          "sortOrder": 10
+        },
+        {
+          "phaseType": "early-even",
+          "title": "Early Game — Igual",
+          "description": "Espere Sett puxar W e cancele com seu W.",
+          "keyPoints": ["Conte cooldown do W dele (16s).", "Force Vital lateral em cada trade."],
+          "commonMistakes": ["Trocar de frente sem Riposte."],
+          "sortOrder": 11
+        },
+        {
+          "phaseType": "early-ahead",
+          "title": "Early Game — À Frente",
+          "description": "Você acertou Riposte e ganhou trade. Pressione.",
+          "keyPoints": ["Empurre wave para freezar inimiga.", "Solicite Herald.", "Considere kill com TP da jungle."],
+          "commonMistakes": ["Greed sob torre sem ulti."],
+          "sortOrder": 12
+        },
+        {
+          "phaseType": "mid-behind", "title": "Mid Game — Atrás",
+          "description": "Side lane segura. Espere comprar Triforce para reentrar.",
+          "keyPoints": ["Evite teamfights até item 2.", "Use TP para defesa de torres."],
+          "commonMistakes": ["Tentar 1v1 contra Sett full HP."],
+          "sortOrder": 20
+        },
+        {
+          "phaseType": "mid-even", "title": "Mid Game — Igual",
+          "description": "Split push é seu plano A. Force 1v1 com TP up no resto da team.",
+          "keyPoints": ["Comunique split.", "Faça pick em quem rotacionar para você."],
+          "commonMistakes": ["Split sem visão de jungle."],
+          "sortOrder": 21
+        },
+        {
+          "phaseType": "mid-ahead", "title": "Mid Game — À Frente",
+          "description": "Você 1v2. Pressione side lane forte.",
+          "keyPoints": ["Force respostas — cria 4v5 para sua team.", "Deixe TP para a team se necessário."],
+          "commonMistakes": ["Greed Baron sozinho."],
+          "sortOrder": 22
+        },
+        {
+          "phaseType": "late-behind", "title": "Late Game — Atrás",
+          "description": "Pickoffs e flanks são sua única chance.",
+          "keyPoints": ["Espere 5v5 atrasada com Vitals stackados.", "Use R defensivamente para escapar."],
+          "commonMistakes": ["Engajar sem cooldowns."],
+          "sortOrder": 30
+        },
+        {
+          "phaseType": "late-even", "title": "Late Game — Igual",
+          "description": "1v9 carry. Procure flank com TP em fights de Baron.",
+          "keyPoints": ["Foque carry mais próximo após engage do tank.", "Use Q + E em backline isolada."],
+          "commonMistakes": ["Iniciar fight."],
+          "sortOrder": 31
+        },
+        {
+          "phaseType": "late-ahead", "title": "Late Game — À Frente",
+          "description": "Force Baron e fights agressivas.",
+          "keyPoints": ["Você 1v2 com Triforce + Sundered.", "Encerre o jogo com push de side."],
+          "commonMistakes": ["Esquecer GA."],
+          "sortOrder": 32
+        }
+      ]
+    },
+    {
+      "id": "g-camille-vs-mordekaiser-top",
+      "champion": "Camille",
+      "enemy": "Mordekaiser",
+      "role": "Top",
+      "difficulty": 3,
+      "winRate": 0.488,
+      "pickRate": 0.054,
+      "isReviewedByExpert": false,
+      "summary": "Mordekaiser tem trade curto absurdo no early. Camille precisa sobreviver o early e dominar o mid game com Triforce.",
+      "overlaySummary": "Não trade no Q3 de Morde. Use E para cancelar Q dele. Pós Triforce, lane é sua.",
+      "tips": [
+        "Não fique parado no AoE do Q de Morde (3º hit faz dano dobrado).",
+        "Use E (gancho) para cancelar a animação do Q3 dele.",
+        "Cuidado com a R: ela transporta para realm 1v1 — você não vence early."
+      ],
+      "build": {
+        "starter": ["doransShield"],
+        "core": ["triforce", "blackCleaver", "deathDance"],
+        "boots": "bootsMercury",
+        "situational": ["sterak", "guardianAngel", "thornmail"],
+        "summoners": ["flash", "teleport"],
+        "skillPriority": ["Q", "W", "E"],
+        "skillOrder": ["Q", "E", "W", "Q", "Q", "R", "Q", "W", "Q", "W", "R", "W", "W", "E", "E"],
+        "winRate": 0.495,
+        "matches": 6740
+      },
+      "runes": {
+        "primaryTree": "Precision",
+        "primary": ["conqueror", "triumph", "legendAlacrity", "lastStand"],
+        "secondaryTree": "Resolve",
+        "secondary": ["secondWind", "unflinching"],
+        "shards": ["Adaptive Force", "Adaptive Force", "Magic Resist"],
+        "winRate": 0.502, "matches": 4980
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "Janelas para entrar e sair seguro contra Morde.",
+          "bullets": [
+            "E parede -> auto -> Q1 -> Q2: trade rápido sem comer Q3.",
+            "R em Morde antes que ele use a R: ele fica preso fora do realm.",
+            "W -> auto -> Q empoderado: maxima dano no late."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Pace por nível.",
+          "bullets": [
+            "Nível 1: Q, fique safe.",
+            "Nível 2: E, use para mobilidade defensiva.",
+            "Nível 3: W up, primeira janela de trade.",
+            "Nível 4-5: max Q, evite Q3.",
+            "Nível 6: pode usar R em Morde para cancelar a R dele.",
+            "Nível 7-9: roubar drake com R+gap close.",
+            "Nível 10-12: rotacione com Triforce + Cleaver.",
+            "Nível 13-15: max W, dueling forte.",
+            "Nível 16-18: pegue carry com R em fights."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Morde stackou Conqueror. Farme passivo.", "keyPoints": ["Q apenas para last hit.", "Stay outside Q3 zone.", "Compre Null-Magic Mantle."], "commonMistakes": ["Trade dentro do Q3."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Trade quando o Q dele estiver em cooldown.", "keyPoints": ["Trade entre minions para evitar AoE.", "E parede para escape se ele E em você."], "commonMistakes": ["Esquecer cooldown do W dele (passiva escudo)."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "Você venceu. Pressione com cuidado da R.", "keyPoints": ["Não dive sob torre se ele tem R.", "Solicite gank com Flash queimado."], "commonMistakes": ["All-in sob R disponível."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Fique com a team. Não dê side lane.", "keyPoints": ["Espere itens.", "Use TP para defesa."], "commonMistakes": ["Split."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Pickoff potencial com R + gap close.", "keyPoints": ["Roame para mid após herald.", "Mantenha visão no rio."], "commonMistakes": ["Iniciar em Morde com R up."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Side lane seguro com TP. Force respostas.", "keyPoints": ["Cria pressão no top.", "Pegue plates."], "commonMistakes": ["1v2 sem visão."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Engage do flanco para tirar carry.", "keyPoints": ["GA é obrigatório.", "Espere engage tank."], "commonMistakes": ["Frontline."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "R no carry. Você é o assassino.", "keyPoints": ["Espere CC inimigo gasto.", "Q de pulo após R."], "commonMistakes": ["R em tank."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force Baron, push split.", "keyPoints": ["Pickoff antes de objetivos.", "1v1 quem rotacionar."], "commonMistakes": ["Greed."], "sortOrder": 32 }
+      ]
+    },
+    {
+      "id": "g-leesin-vs-graves-jungle",
+      "champion": "LeeSin",
+      "enemy": "Graves",
+      "role": "Jungle",
+      "difficulty": 4,
+      "winRate": 0.479,
+      "pickRate": 0.078,
+      "isReviewedByExpert": true,
+      "summary": "Lee precisa snowball cedo. Graves escala melhor com itens. Force fights antes do nível 6 do Graves.",
+      "overlaySummary": "Invade red Graves nível 1-3. Tracking obrigatório. Pós nível 6 Graves vence 1v1.",
+      "tips": [
+        "Inicie no buff oposto ao Graves para invadir o segundo buff.",
+        "Não dê 1v1 em arbusto: smoke screen do Graves cega seu Q.",
+        "Use ward jump para gap close em ganks."
+      ],
+      "build": {
+        "starter": ["emberknife"],
+        "core": ["goredrinker", "blackCleaver", "deathDance"],
+        "boots": "bootsMercury",
+        "situational": ["sterak", "guardianAngel", "sundered"],
+        "summoners": ["flash", "smite"],
+        "skillPriority": ["Q", "E", "W"],
+        "skillOrder": ["Q", "E", "W", "Q", "Q", "R", "Q", "E", "Q", "E", "R", "E", "E", "W", "W"],
+        "winRate": 0.486, "matches": 11250
+      },
+      "runes": {
+        "primaryTree": "Domination",
+        "primary": ["electrocute", "suddenImpact", "eyeballCollection", "ultimateHunter"],
+        "secondaryTree": "Precision",
+        "secondary": ["triumph", "legendAlacrity"],
+        "shards": ["Adaptive Force", "Adaptive Force", "Health"],
+        "winRate": 0.491, "matches": 9120
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "Insec, ward jump e Q reset.",
+          "bullets": [
+            "Q1 -> auto -> R -> Q2 (kick clássico).",
+            "Ward jump + R em torre própria para insec.",
+            "Q1 -> Q2 reset com auto entre cada habilidade."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Pathing e timings.",
+          "bullets": [
+            "Nível 1: red ou krugs (oposto a Graves).",
+            "Nível 2: golems + W invade scuttle.",
+            "Nível 3: gank carregado para mid.",
+            "Nível 4-5: full clear para nível 6.",
+            "Nível 6: gank no top com R disponível.",
+            "Nível 7-9: contesta drake/herald.",
+            "Nível 10-12: power spike com Goredrinker.",
+            "Nível 13-15: rotacione para fights, evite 1v1 contra Graves.",
+            "Nível 16-18: insec carry inimigo, vire fights."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Graves invadiu. Farme cross map e contra-gank.", "keyPoints": ["Não invada sem visão.", "Foque scuttle defensivo."], "commonMistakes": ["1v1 nível 3."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Tracking. Gank com lane prio.", "keyPoints": ["Wards no krugs/wolves dele.", "Force scuttle perto do seu lado."], "commonMistakes": ["Power farm."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "Snowball. Roubar buffs.", "keyPoints": ["Invade após fail gank dele.", "Force kill em scuttle."], "commonMistakes": ["Greed sem visão."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Power farm e ajude side com R.", "keyPoints": ["Catch up XP.", "Não force objetivo sem prio."], "commonMistakes": ["Smite fight perdedor."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Pickoff com R em carry isolado.", "keyPoints": ["Fights antes do drake soul.", "Vision no nash."], "commonMistakes": ["Iniciar 5v5 sem prep."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Force objetivos com tempo.", "keyPoints": ["Insec o jungler inimigo.", "Trade objetivo se ele vier."], "commonMistakes": ["Greed Baron solo."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Defenda. Pickoff é sua chance.", "keyPoints": ["GA + Sterak.", "Espere flank."], "commonMistakes": ["Engagar primeiro."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "Insec carry inimigo é seu papel.", "keyPoints": ["Espere CC gasto.", "Use R em parede para reposicionar."], "commonMistakes": ["R errado."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force Baron com pickoff prévio.", "keyPoints": ["Insec carry, smite Baron.", "Push fim de jogo."], "commonMistakes": ["Roubar farm aliado."], "sortOrder": 32 }
+      ]
+    },
+    {
+      "id": "g-viego-vs-khazix-jungle",
+      "champion": "Viego",
+      "enemy": "Khazix",
+      "role": "Jungle",
+      "difficulty": 3,
+      "winRate": 0.510,
+      "pickRate": 0.065,
+      "isReviewedByExpert": false,
+      "summary": "Kha'Zix evolui Q ou W e domina early. Viego escala melhor com possessões. Não dê pickoff isolado.",
+      "overlaySummary": "Não fique isolado pré-6. Possua o carry inimigo no fight. Track Kha (R = invisibilidade).",
+      "tips": [
+        "Pegue red buff segundo para iniciar gank com slow.",
+        "Possua Kha'Zix em fight para reset de R.",
+        "Evite jungle sozinho pós nível 6 dele."
+      ],
+      "build": {
+        "starter": ["hailblade"],
+        "core": ["kraken", "collector", "infinityEdge"],
+        "boots": "bootsBerserker",
+        "situational": ["bloodthirster", "guardianAngel", "ldr"],
+        "summoners": ["flash", "smite"],
+        "skillPriority": ["Q", "E", "W"],
+        "skillOrder": ["Q", "W", "E", "Q", "Q", "R", "Q", "E", "Q", "E", "R", "E", "E", "W", "W"],
+        "winRate": 0.514, "matches": 8430
+      },
+      "runes": {
+        "primaryTree": "Precision",
+        "primary": ["conqueror", "triumph", "legendAlacrity", "lastStand"],
+        "secondaryTree": "Domination",
+        "secondary": ["suddenImpact", "ultimateHunter"],
+        "shards": ["Attack Speed", "Adaptive Force", "Health"],
+        "winRate": 0.518, "matches": 7120
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "Sequência ótima de Sovereign Reset + posse.",
+          "bullets": [
+            "E -> auto -> Q reset -> W (extended): aplica Sovereign passive.",
+            "Posse carry: use Q+E como ele.",
+            "R em alvo low HP para execute + AoE."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Pacing por nível.",
+          "bullets": [
+            "Nível 1: Q, full clear lado azul.",
+            "Nível 2: W para waveclear/poke.",
+            "Nível 3: E up, primeiro gank.",
+            "Nível 4-5: max Q.",
+            "Nível 6: ulti em alvo low HP.",
+            "Nível 7-9: contesta scuttle e drake.",
+            "Nível 10-12: power spike Kraken.",
+            "Nível 13-15: max E (slow), pickoff.",
+            "Nível 16-18: posse carries para snowball fights."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Kha invadiu. Farme oposto.", "keyPoints": ["Wards profundas.", "Não scuttle sozinho."], "commonMistakes": ["1v1 isolado."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Gank lanes pushadas.", "keyPoints": ["Track Kha com wards.", "Force counter-gank."], "commonMistakes": ["Power farm sem ganks."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "Snowball. Negue evolução do Kha.", "keyPoints": ["Roube buffs.", "Force scuttle fight."], "commonMistakes": ["Greed sem ulti."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Catch up farm. Posse em fights.", "keyPoints": ["Não force pickoff.", "Drake defensivo."], "commonMistakes": ["Smite fight sem prio."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Pickoff com R + posse.", "keyPoints": ["Fight em objetivos.", "Vision Baron."], "commonMistakes": ["Iniciar fora de range."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Force fights, snowball.", "keyPoints": ["Roube jungle.", "Pickoff backline."], "commonMistakes": ["Greed Baron."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Posse de carry é sua salvação.", "keyPoints": ["Espere fight 5v5.", "GA build."], "commonMistakes": ["Iniciar."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "Foco em backline com E.", "keyPoints": ["Espere CC gasto.", "Posse + reset."], "commonMistakes": ["Frontline."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force Baron e fights.", "keyPoints": ["Pickoff antes de obj.", "Posse jungler."], "commonMistakes": ["Esquecer smite."], "sortOrder": 32 }
+      ]
+    },
+    {
+      "id": "g-warwick-vs-masteryi-jungle",
+      "champion": "Warwick",
+      "enemy": "MasterYi",
+      "role": "Jungle",
+      "difficulty": 1,
+      "winRate": 0.541,
+      "pickRate": 0.043,
+      "isReviewedByExpert": true,
+      "summary": "Counter clássico. Warwick é beefy com sustain e tem CC para parar Yi. Force fights cedo, antes de Yi escalar.",
+      "overlaySummary": "Você counter o Yi. R + Q cancelam Q dele. Não deixe ele farmar livre.",
+      "tips": [
+        "R no Yi cancela Alpha Strike dele.",
+        "Use E (medo) para impedir reset de Q dele.",
+        "Invade Yi cedo, ele não wins 1v1 cedo."
+      ],
+      "build": {
+        "starter": ["emberknife"],
+        "core": ["sundered", "blackCleaver", "sterak"],
+        "boots": "bootsMercury",
+        "situational": ["thornmail", "deathDance", "guardianAngel"],
+        "summoners": ["flash", "smite"],
+        "skillPriority": ["Q", "E", "W"],
+        "skillOrder": ["Q", "W", "E", "Q", "Q", "R", "Q", "E", "Q", "E", "R", "E", "E", "W", "W"],
+        "winRate": 0.548, "matches": 5210
+      },
+      "runes": {
+        "primaryTree": "Precision",
+        "primary": ["pressTheAttack", "triumph", "legendAlacrity", "coupDeGrace"],
+        "secondaryTree": "Resolve",
+        "secondary": ["secondWind", "unflinching"],
+        "shards": ["Attack Speed", "Adaptive Force", "Health"],
+        "winRate": 0.552, "matches": 4030
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "Como travar Yi e dar gank.",
+          "bullets": [
+            "Q (suppress) -> auto -> E (medo) -> R: trava Yi totalmente.",
+            "W para chase, R para finish.",
+            "Use Q em Yi durante o Q dele para tirar do Alpha."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "O que fazer cada nível.",
+          "bullets": [
+            "Nível 1-2: full clear, nível 3 up.",
+            "Nível 3: gank com Q.",
+            "Nível 4-5: max Q sustain.",
+            "Nível 6: R + smite em Yi = morto.",
+            "Nível 7-9: contesta drakes.",
+            "Nível 10-12: tank build, frontline.",
+            "Nível 13-15: max E, pickoff backline.",
+            "Nível 16-18: peel + ulti em carry."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Você raramente fica atrás. Se ficar, full clear.", "keyPoints": ["Sustain com Q.", "Espere R."], "commonMistakes": ["Invadir sem visão."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Gank constante.", "keyPoints": ["Force scuttle.", "Track Yi."], "commonMistakes": ["Power farm."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "Snowball, mate Yi.", "keyPoints": ["Invade.", "Roube buffs."], "commonMistakes": ["Greed."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Frontline, espere fights.", "keyPoints": ["Pickoff Yi sozinho.", "Wards."], "commonMistakes": ["Iniciar 1v1 errado."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Force fights em obj.", "keyPoints": ["R no Yi.", "Drake/Herald."], "commonMistakes": ["Esquecer R."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Force Baron com pickoff.", "keyPoints": ["Trade obj.", "Engaje."], "commonMistakes": ["Greed Baron sozinho."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Peel carry, R em Yi.", "keyPoints": ["Tank build.", "Espere flank."], "commonMistakes": ["Iniciar."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "R no Yi sempre.", "keyPoints": ["Frontline.", "Peel ADC."], "commonMistakes": ["Ulti errado."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force fights.", "keyPoints": ["Pickoff.", "Push lanes."], "commonMistakes": ["Esquecer smite Baron."], "sortOrder": 32 }
+      ]
+    },
+    {
+      "id": "g-ahri-vs-zed-mid",
+      "champion": "Ahri",
+      "enemy": "Zed",
+      "role": "Mid",
+      "difficulty": 3,
+      "winRate": 0.512,
+      "pickRate": 0.087,
+      "isReviewedByExpert": true,
+      "summary": "Skill matchup. Use range para punir trade curto do Zed. Pós-6, jogue safe quando R dele estiver up.",
+      "overlaySummary": "E (charm) defensivo. Espere R do Zed estar down para all-in. Compre Banshee se atrasada.",
+      "tips": [
+        "Empurre wave para forçar Zed usar W defensivo.",
+        "Force trade após Zed usar Q (fora do range).",
+        "Pós-6, fique perto da torre quando R dele estiver up."
+      ],
+      "build": {
+        "starter": ["doransRing"],
+        "core": ["ludens", "shadowflame", "rabadon"],
+        "boots": "bootsSorc",
+        "situational": ["zhonyas", "banshee", "voidStaff"],
+        "summoners": ["flash", "ignite"],
+        "skillPriority": ["Q", "E", "W"],
+        "skillOrder": ["Q", "E", "W", "Q", "Q", "R", "Q", "W", "Q", "W", "R", "W", "W", "E", "E"],
+        "winRate": 0.518, "matches": 12450
+      },
+      "runes": {
+        "primaryTree": "Domination",
+        "primary": ["electrocute", "tasteOfBlood", "eyeballCollection", "ultimateHunter"],
+        "secondaryTree": "Sorcery",
+        "secondary": ["manaflowBand", "scorch"],
+        "shards": ["Adaptive Force", "Adaptive Force", "Magic Resist"],
+        "winRate": 0.521, "matches": 9820
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "Trade pattern e all-in.",
+          "bullets": [
+            "E -> Q -> auto -> W: trade rápido.",
+            "Flash + R + E + Q + W + R + auto: all-in completo.",
+            "R em direção da Q de volta: dano extra."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Pace por nível.",
+          "bullets": [
+            "Nível 1: Q, last hit safe.",
+            "Nível 2: W, force trade se Zed sem W.",
+            "Nível 3: E up, all-in se ele over-extender.",
+            "Nível 4-5: max Q.",
+            "Nível 6: R + E + Q = kill se ele sem R.",
+            "Nível 7-9: roame com R.",
+            "Nível 10-12: power spike Ludens.",
+            "Nível 13-15: max W.",
+            "Nível 16-18: 1-shot squishy com full combo."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Zed kitou seu Q. Farme com cuidado.", "keyPoints": ["Q apenas last hit.", "Stay safe."], "commonMistakes": ["Trade sem E."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Trade após Q dele.", "keyPoints": ["Conte cooldown Q (6s).", "Empurre wave."], "commonMistakes": ["E sem follow-up."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "Pressão constante.", "keyPoints": ["Empurre, roame.", "Solicite gank."], "commonMistakes": ["Dive sem visão."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Compre Zhonya. Roame para drake.", "keyPoints": ["Wards laterais.", "Não trade 1v1."], "commonMistakes": ["Empurrar sem visão."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Roame com R.", "keyPoints": ["Pickoff side.", "Vision rio."], "commonMistakes": ["Iniciar fight isolado."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Pickoff carry inimigo.", "keyPoints": ["Roame top/bot.", "Force objetivos."], "commonMistakes": ["Greed."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Backline poke.", "keyPoints": ["Q + W para chip damage.", "Zhonya em R do Zed."], "commonMistakes": ["Iniciar."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "Pickoff com R + E.", "keyPoints": ["Espere CC gasto.", "Reposicione com R."], "commonMistakes": ["R errado."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force Baron, pickoff.", "keyPoints": ["Empurre lanes.", "Engaje carry."], "commonMistakes": ["Esquecer Zhonya."], "sortOrder": 32 }
+      ]
+    },
+    {
+      "id": "g-syndra-vs-yasuo-mid",
+      "champion": "Syndra",
+      "enemy": "Yasuo",
+      "role": "Mid",
+      "difficulty": 3,
+      "winRate": 0.498,
+      "pickRate": 0.071,
+      "isReviewedByExpert": true,
+      "summary": "Yasuo bloqueia projéteis com W. Use Q + E para stun e force trade quando W dele estiver em CD.",
+      "overlaySummary": "E (stun) na Q dele. Não jogue Q reto sem setup. Pós-6, R 1-shot Yasuo.",
+      "tips": [
+        "Não jogue Q reto sem ângulo — Wind Wall bloqueia.",
+        "Coloque esfera atrás do Yasuo, E para stun.",
+        "Pós-6, R + E + Q garante kill em squishy."
+      ],
+      "build": {
+        "starter": ["doransRing"],
+        "core": ["ludens", "shadowflame", "rabadon"],
+        "boots": "bootsSorc",
+        "situational": ["zhonyas", "banshee", "voidStaff"],
+        "summoners": ["flash", "ignite"],
+        "skillPriority": ["Q", "W", "E"],
+        "skillOrder": ["Q", "W", "E", "Q", "Q", "R", "Q", "W", "Q", "W", "R", "W", "W", "E", "E"],
+        "winRate": 0.505, "matches": 8910
+      },
+      "runes": {
+        "primaryTree": "Sorcery",
+        "primary": ["arcaneComet", "manaflowBand", "transcendence", "scorch"],
+        "secondaryTree": "Inspiration",
+        "secondary": ["biscuit", "cosmicInsight"],
+        "shards": ["Adaptive Force", "Adaptive Force", "Magic Resist"],
+        "winRate": 0.510, "matches": 7320
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "Setup de stun e all-in pós-6.",
+          "bullets": [
+            "Q (atrás) -> E: stun garantido.",
+            "W esferas + Q + E: dano massivo.",
+            "R + E + Q + W: 1-shot squishy."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Pace.",
+          "bullets": [
+            "Nível 1: Q poke seguro.",
+            "Nível 2: W pickup.",
+            "Nível 3: E up, primeira janela de stun.",
+            "Nível 4-5: max Q.",
+            "Nível 6: R = kill se ele sem Wind Wall.",
+            "Nível 7-9: roame com R.",
+            "Nível 10-12: power spike Ludens.",
+            "Nível 13-15: max W.",
+            "Nível 16-18: 1-shot carry com full stack."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Yasuo all-inou. Farme safe.", "keyPoints": ["Q distância.", "Não E sem prep."], "commonMistakes": ["Trade sem stun."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Setup stun.", "keyPoints": ["Posicione esfera atrás.", "Empurre wave."], "commonMistakes": ["Q reta para Yasuo."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "Pressão constante.", "keyPoints": ["Empurre, roame.", "Solicite gank."], "commonMistakes": ["Dive sob torre."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Zhonya, backline.", "keyPoints": ["Não trade 1v1.", "Roame defensivo."], "commonMistakes": ["Empurrar sem visão."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Force pickoff com stun.", "keyPoints": ["Roame side.", "Vision rio."], "commonMistakes": ["Iniciar fora de range."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Pickoff carry.", "keyPoints": ["Roame.", "Force obj."], "commonMistakes": ["Greed."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Backline poke.", "keyPoints": ["Q + W chip.", "Zhonya em ulti inimiga."], "commonMistakes": ["Iniciar."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "Stun + R em carry.", "keyPoints": ["Espere CC gasto.", "Setup E."], "commonMistakes": ["E sem stun."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force fights.", "keyPoints": ["Pickoff.", "Push lanes."], "commonMistakes": ["Esquecer Wind Wall."], "sortOrder": 32 }
+      ]
+    },
+    {
+      "id": "g-akali-vs-orianna-mid",
+      "champion": "Akali",
+      "enemy": "Orianna",
+      "role": "Mid",
+      "difficulty": 4,
+      "winRate": 0.487,
+      "pickRate": 0.058,
+      "isReviewedByExpert": false,
+      "summary": "Orianna outranges Akali. Sobreviva early, all-in pós-6 com gap close.",
+      "overlaySummary": "Não trade pré-6. R + E + Q = kill em squishy. Cuidado com R Ori (CC longo).",
+      "tips": [
+        "Não trade Q vs Q — Ori vence.",
+        "Pós-6, use R para gap close + reset.",
+        "Compre Hexdrinker se ela hard counter."
+      ],
+      "build": {
+        "starter": ["doransShield"],
+        "core": ["rocketbelt", "shadowflame", "rabadon"],
+        "boots": "bootsSorc",
+        "situational": ["zhonyas", "banshee", "voidStaff"],
+        "summoners": ["flash", "ignite"],
+        "skillPriority": ["Q", "E", "W"],
+        "skillOrder": ["Q", "E", "W", "Q", "Q", "R", "Q", "E", "Q", "E", "R", "E", "E", "W", "W"],
+        "winRate": 0.494, "matches": 6840
+      },
+      "runes": {
+        "primaryTree": "Domination",
+        "primary": ["electrocute", "suddenImpact", "eyeballCollection", "ultimateHunter"],
+        "secondaryTree": "Sorcery",
+        "secondary": ["manaflowBand", "scorch"],
+        "shards": ["Adaptive Force", "Adaptive Force", "Magic Resist"],
+        "winRate": 0.498, "matches": 5230
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "All-in com reset de R.",
+          "bullets": [
+            "E1 -> auto -> Q -> auto -> R1 -> R2 (reset): kill garantido.",
+            "W (smoke) -> Q empoderada -> auto: trade safe.",
+            "Flash + E + R: surpresa para backline."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Pace.",
+          "bullets": [
+            "Nível 1-2: Q farm safe.",
+            "Nível 3: W up, escape do CC.",
+            "Nível 4-5: max Q.",
+            "Nível 6: R all-in.",
+            "Nível 7-9: roame com R.",
+            "Nível 10-12: spike Rocketbelt.",
+            "Nível 13-15: max E.",
+            "Nível 16-18: 1-shot carry."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Ori poked. Farme com Q safe.", "keyPoints": ["Doran's Shield.", "Não trade."], "commonMistakes": ["E sem reset."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Trade quando ela sem E (escudo).", "keyPoints": ["Conte cooldown E (8s).", "Use W defensivo."], "commonMistakes": ["Trade sob esfera dela."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "Pressão.", "keyPoints": ["Empurre, roame.", "Solicite gank."], "commonMistakes": ["Dive sem ulti."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Roame para snowball.", "keyPoints": ["Pickoff side.", "Não trade 1v1."], "commonMistakes": ["Empurrar."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Pickoff com R.", "keyPoints": ["Roame.", "Vision rio."], "commonMistakes": ["Iniciar fight em Ori R."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Pickoff carry.", "keyPoints": ["Roame.", "Force obj."], "commonMistakes": ["Greed."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Flank backline.", "keyPoints": ["Espere engage tank.", "GA build."], "commonMistakes": ["Iniciar."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "R em carry.", "keyPoints": ["Espere CC gasto.", "Reset R."], "commonMistakes": ["R em tank."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force fights.", "keyPoints": ["Pickoff.", "Push lanes."], "commonMistakes": ["Esquecer Zhonya."], "sortOrder": 32 }
+      ]
+    }
+  ],
+  "bot": [
+    {
+      "id": "g-jinx-lulu-vs-cait-leona",
+      "allyAdc": "Jinx",
+      "allySupport": "Lulu",
+      "enemyAdc": "Caitlyn",
+      "enemySupport": "Leona",
+      "difficulty": 4,
+      "winRate": 0.471,
+      "pickRate": 0.034,
+      "isReviewedByExpert": true,
+      "summary": "Lane perigosa no early. Sobreviva os 6 primeiros níveis e domine no late game com Lulu peeling.",
+      "overlaySummary": "Não passe da metade da lane pré-3. W (Lulu) preventivo se Leona sumir. Late é seu.",
+      "tips": [
+        "Não passe da linha de minions sem visão.",
+        "Whimsy preventiva ao Leona quando ela sumir do mapa.",
+        "Pós item 1, freeze e force erros da Cait."
+      ],
+      "build": {
+        "starter": ["doransBlade"],
+        "core": ["kraken", "runaans", "infinityEdge"],
+        "boots": "bootsBerserker",
+        "situational": ["bloodthirster", "guardianAngel", "ldr"],
+        "summoners": ["flash", "heal"],
+        "skillPriority": ["Q", "W", "E"],
+        "skillOrder": ["Q", "W", "E", "Q", "Q", "R", "Q", "W", "Q", "W", "R", "W", "W", "E", "E"],
+        "winRate": 0.478, "matches": 5410
+      },
+      "runes": {
+        "primaryTree": "Precision",
+        "primary": ["lethalTempo", "presenceOfMind", "legendBloodline", "coupDeGrace"],
+        "secondaryTree": "Domination",
+        "secondary": ["tasteOfBlood", "treasureHunter"],
+        "shards": ["Attack Speed", "Adaptive Force", "Health"],
+        "winRate": 0.483, "matches": 4120
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais (Jinx)",
+          "content": "Switching weapons + reset de Q.",
+          "bullets": [
+            "Minigun para wave clear, Rocket para poke.",
+            "W para snipe Cait sob torre.",
+            "E (chompers) defensivo se Leona engagar."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Como evoluir.",
+          "bullets": [
+            "Nível 1: Q minigun, fique trás dos minions.",
+            "Nível 2: W para zoning.",
+            "Nível 3: E para chompers anti-engage.",
+            "Nível 4-5: farm safe, max Q.",
+            "Nível 6: R em low HP fugindo.",
+            "Nível 7-9: rotacione para drake com Lulu.",
+            "Nível 10-12: spike Kraken.",
+            "Nível 13-15: max W para waveclear longe.",
+            "Nível 16-18: hyper carry, fights em torres."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Leona engagou. Recue.", "keyPoints": ["Não trade.", "Espere wave volta."], "commonMistakes": ["Caminhar para frente."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Freeze próximo da torre.", "keyPoints": ["W Lulu preventiva.", "Last hit safe."], "commonMistakes": ["Empurrar."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "Empurre e zone.", "keyPoints": ["Plates.", "Roame para drake."], "commonMistakes": ["Sob torre sem ulti."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Catch up farm safe.", "keyPoints": ["Não force fight.", "Side wave."], "commonMistakes": ["Iniciar."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Group with Lulu.", "keyPoints": ["Snipe com W.", "Drake com vision."], "commonMistakes": ["Posicionar mal."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Force fights agrupada.", "keyPoints": ["Pickoff carry.", "Push torres."], "commonMistakes": ["Greed."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Hyper carry potencial.", "keyPoints": ["Lulu peel total.", "Espere engage tank."], "commonMistakes": ["Posição errada."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "DPS sustentado.", "keyPoints": ["Lulu R + W.", "Posição backline."], "commonMistakes": ["Frontline."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force Baron, fechar.", "keyPoints": ["Reset Q em fight.", "Push fim de jogo."], "commonMistakes": ["Esquecer GA."], "sortOrder": 32 }
+      ]
+    },
+    {
+      "id": "g-kaisa-nami-vs-ezreal-thresh",
+      "allyAdc": "Kaisa",
+      "allySupport": "Nami",
+      "enemyAdc": "Ezreal",
+      "enemySupport": "Thresh",
+      "difficulty": 3,
+      "winRate": 0.503,
+      "pickRate": 0.041,
+      "isReviewedByExpert": true,
+      "summary": "Trade poke vs poke. Esquive Q do Ez e Q do Thresh. Pós-6 Kaisa all-in.",
+      "overlaySummary": "Esquive Q do Ez (90% damage). Pós-6 R Kaisa = kill. Cuidado lantern.",
+      "tips": [
+        "Bolha (Nami) na Q do Ez para parar engage.",
+        "Pós-6 R Kaisa atrás do Thresh para isolar Ez.",
+        "Não fique perto de paredes (gancho Thresh)."
+      ],
+      "build": {
+        "starter": ["doransBlade"],
+        "core": ["kraken", "rapidFirecannon", "infinityEdge"],
+        "boots": "bootsBerserker",
+        "situational": ["bloodthirster", "guardianAngel", "ldr"],
+        "summoners": ["flash", "heal"],
+        "skillPriority": ["Q", "W", "E"],
+        "skillOrder": ["W", "Q", "E", "Q", "Q", "R", "Q", "W", "Q", "W", "R", "W", "W", "E", "E"],
+        "winRate": 0.510, "matches": 6210
+      },
+      "runes": {
+        "primaryTree": "Precision",
+        "primary": ["pressTheAttack", "presenceOfMind", "legendAlacrity", "coupDeGrace"],
+        "secondaryTree": "Sorcery",
+        "secondary": ["manaflowBand", "gatheringStorm"],
+        "shards": ["Attack Speed", "Adaptive Force", "Health"],
+        "winRate": 0.515, "matches": 5100
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais",
+          "content": "Stack de plasma + R.",
+          "bullets": [
+            "W -> auto -> Q: stacka plasma 3x.",
+            "R + auto + Q: all-in com escudo.",
+            "E (invisibility) para reset de fight."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Pace.",
+          "bullets": [
+            "Nível 1: W poke.",
+            "Nível 2: Q farm.",
+            "Nível 3: E mobility.",
+            "Nível 4-5: max Q.",
+            "Nível 6: R all-in.",
+            "Nível 7-9: drake com Nami.",
+            "Nível 10-12: spike Kraken.",
+            "Nível 13-15: max W.",
+            "Nível 16-18: hyper carry."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Ez poked. Recue.", "keyPoints": ["Não trade.", "Bolha defensiva."], "commonMistakes": ["Tomar Q+W combo."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Trade após Q do Ez.", "keyPoints": ["W Nami sustain.", "Esquive Q (mover)."], "commonMistakes": ["Parado para Q."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "All-in com bolha.", "keyPoints": ["E para reset.", "Pressione."], "commonMistakes": ["Dive sob torre."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Catch up.", "keyPoints": ["Side wave.", "Não force."], "commonMistakes": ["Iniciar."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Group.", "keyPoints": ["R em carry.", "Drake."], "commonMistakes": ["Posição."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Force fights.", "keyPoints": ["Pickoff Ez.", "Push torres."], "commonMistakes": ["Greed."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Backline DPS.", "keyPoints": ["Espere engage.", "GA."], "commonMistakes": ["Iniciar."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "R em isolated carry.", "keyPoints": ["Espere CC gasto.", "Stack plasma."], "commonMistakes": ["R errado."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force Baron.", "keyPoints": ["Pickoff.", "Fechar jogo."], "commonMistakes": ["Esquecer GA."], "sortOrder": 32 }
+      ]
+    },
+    {
+      "id": "g-draven-pyke-vs-aphelios-braum",
+      "allyAdc": "Draven",
+      "allySupport": "Pyke",
+      "enemyAdc": "Aphelios",
+      "enemySupport": "Braum",
+      "difficulty": 4,
+      "winRate": 0.485,
+      "pickRate": 0.022,
+      "isReviewedByExpert": false,
+      "summary": "Snowball lane vs scaling. Force kills cedo com Pyke setup. Aphelios escala forte se sobreviver.",
+      "overlaySummary": "Force kill antes do nível 9 do Aphelios. Cuidado passive Braum (3 stacks = stun).",
+      "tips": [
+        "Não bata 3x seguidas no mesmo alvo (passiva Braum).",
+        "Pyke setup com Q hook + Draven reset.",
+        "Pegue Cull se ele quiser scaling."
+      ],
+      "build": {
+        "starter": ["doransBlade"],
+        "core": ["bloodthirster", "infinityEdge", "phantomDancer"],
+        "boots": "bootsBerserker",
+        "situational": ["guardianAngel", "ldr", "deathDance"],
+        "summoners": ["flash", "heal"],
+        "skillPriority": ["Q", "W", "E"],
+        "skillOrder": ["Q", "W", "E", "Q", "Q", "R", "Q", "W", "Q", "W", "R", "W", "W", "E", "E"],
+        "winRate": 0.490, "matches": 3120
+      },
+      "runes": {
+        "primaryTree": "Precision",
+        "primary": ["pressTheAttack", "triumph", "legendBloodline", "coupDeGrace"],
+        "secondaryTree": "Domination",
+        "secondary": ["tasteOfBlood", "treasureHunter"],
+        "shards": ["Attack Speed", "Adaptive Force", "Health"],
+        "winRate": 0.495, "matches": 2410
+      },
+      "masterySections": [
+        {
+          "title": "Combos principais (Draven)",
+          "content": "Catch axe e all-in com Pyke.",
+          "bullets": [
+            "Q + auto + Q + auto: 2 axes spinning.",
+            "Pyke Q -> Draven E (knock-aside) -> auto: setup all-in.",
+            "R Draven em Aphelios fugindo: execute global."
+          ]
+        },
+        {
+          "title": "Curva de níveis (1 -> 18)",
+          "content": "Pace.",
+          "bullets": [
+            "Nível 1: Q axe, force trade.",
+            "Nível 2: W speed para chase.",
+            "Nível 3: E knock-back anti-engage.",
+            "Nível 4-5: max Q.",
+            "Nível 6: R + Pyke R = double kill.",
+            "Nível 7-9: snowball, force fights.",
+            "Nível 10-12: spike BT.",
+            "Nível 13-15: max W.",
+            "Nível 16-18: late game se hyper."
+          ]
+        }
+      ],
+      "phases": [
+        { "phaseType": "early-behind", "title": "Early Game — Atrás", "description": "Aphelios kitou. Recue.", "keyPoints": ["Não trade.", "Drop axe se necessário."], "commonMistakes": ["Greed pelo axe."], "sortOrder": 10 },
+        { "phaseType": "early-even", "title": "Early Game — Igual", "description": "Trade com 2 axes.", "keyPoints": ["E quando Braum E (escudo) usado.", "Pyke Q setup."], "commonMistakes": ["3 hits no Braum."], "sortOrder": 11 },
+        { "phaseType": "early-ahead", "title": "Early Game — À Frente", "description": "All-in.", "keyPoints": ["Force kills.", "Plates."], "commonMistakes": ["Dive sob torre."], "sortOrder": 12 },
+        { "phaseType": "mid-behind", "title": "Mid Game — Atrás", "description": "Side lane catch up.", "keyPoints": ["Não force.", "Espere itens."], "commonMistakes": ["Iniciar."], "sortOrder": 20 },
+        { "phaseType": "mid-even", "title": "Mid Game — Igual", "description": "Pickoff com Pyke R.", "keyPoints": ["Group para drake.", "Reset R Pyke."], "commonMistakes": ["Posição."], "sortOrder": 21 },
+        { "phaseType": "mid-ahead", "title": "Mid Game — À Frente", "description": "Force fights.", "keyPoints": ["Pickoff Aphelios.", "Push."], "commonMistakes": ["Greed."], "sortOrder": 22 },
+        { "phaseType": "late-behind", "title": "Late Game — Atrás", "description": "Difícil — Aphelios escalou.", "keyPoints": ["Pickoff isolado.", "GA."], "commonMistakes": ["Iniciar 5v5."], "sortOrder": 30 },
+        { "phaseType": "late-even", "title": "Late Game — Igual", "description": "DPS sustentado.", "keyPoints": ["Espere CC gasto.", "Stack axes."], "commonMistakes": ["Frontline."], "sortOrder": 31 },
+        { "phaseType": "late-ahead", "title": "Late Game — À Frente", "description": "Force Baron.", "keyPoints": ["Pickoff.", "Fechar."], "commonMistakes": ["Esquecer GA."], "sortOrder": 32 }
+      ]
+    }
+  ]
+}
