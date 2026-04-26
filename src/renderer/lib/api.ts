@@ -1,4 +1,6 @@
-const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:5080";
+const API_URL =
+  (import.meta.env.VITE_API_URL as string | undefined) ??
+  "https://api.5.161.52.206.sslip.io";
 
 export interface MainResponse<T> {
   message: string;

@@ -1,6 +1,6 @@
 {
   "name": "soled-gg-desktop",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "main": "dist-electron/main.js",
@@ -80,7 +80,7 @@
     },
     "publish": {
       "provider": "github",
-      "owner": "SoledGG",
+      "owner": "EnzoFNG",
       "repo": "SoledGG-Desktop"
     }
   }
