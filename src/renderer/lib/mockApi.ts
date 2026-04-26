@@ -72,11 +72,14 @@ function champRef(riotKey: string) {
   return c;
 }
 
+type RawSituational = string | { itemId: string; when?: string; priority?: number };
+
 interface RawBuild {
   starter: string[];
   core: string[];
   boots?: string;
-  situational: string[];
+  buildPath?: string[];
+  situational: RawSituational[];
   summoners: string[];
   skillPriority: string[];
   skillOrder: string[];
@@ -102,6 +105,7 @@ interface RawMastery {
 
 interface RawPhase {
   phaseType: string;
+  phaseState?: string;
   title: string;
   description: string;
   keyPoints: string[];
@@ -112,6 +116,10 @@ interface RawPhase {
   adcFocus?: string;
   supportFocus?: string;
 }
+
+interface RawPowerSpike { side: string; when: string; note?: string }
+interface RawEnemyCooldown { spell: string; cooldownSeconds: number; note?: string; iconUrl?: string }
+interface RawWaveManagement { level1?: string; preRecall?: string; freezeCondition?: string; crashTiming?: string; notes?: string[] }
 
 interface RawSoloGuide {
   id: string;
@@ -129,6 +137,9 @@ interface RawSoloGuide {
   runes: RawRunes;
   masterySections: RawMastery[];
   phases: RawPhase[];
+  powerSpikes?: RawPowerSpike[];
+  enemyCooldowns?: RawEnemyCooldown[];
+  waveManagement?: RawWaveManagement;
 }
 
 interface RawBotGuide {
@@ -148,6 +159,9 @@ interface RawBotGuide {
   runes: RawRunes;
   masterySections: RawMastery[];
   phases: RawPhase[];
+  powerSpikes?: RawPowerSpike[];
+  enemyCooldowns?: RawEnemyCooldown[];
+  waveManagement?: RawWaveManagement;
 }
 
 interface RawGuides {
@@ -176,12 +190,24 @@ function runeRef(id: string): ApiRuneEntry {
   return { id: r.id, name: r.name, iconUrl: r.iconUrl, tree: r.tree };
 }
 
+function hydrateSituational(s: RawSituational, idx: number): import("./api").ApiSituationalEntry {
+  if (typeof s === "string") {
+    return { item: itemRef(s), when: null, priority: idx };
+  }
+  return {
+    item: itemRef(s.itemId),
+    when: s.when ?? null,
+    priority: s.priority ?? idx,
+  };
+}
+
 function hydrateBuild(b: RawBuild): ApiMatchupBuild {
   return {
     starter: b.starter.map(itemRef),
     core: b.core.map(itemRef),
     boots: b.boots ? itemRef(b.boots) : null,
-    situational: b.situational.map(itemRef),
+    buildPath: b.buildPath ? b.buildPath.map(itemRef) : null,
+    situational: b.situational.map(hydrateSituational),
     summoners: b.summoners.map(spellRef),
     skillPriority: b.skillPriority,
     skillOrder: b.skillOrder,
@@ -204,8 +230,9 @@ function hydrateRunes(r: RawRunes): ApiMatchupRunes {
 
 function hydratePhase(p: RawPhase): ApiSoloPhase {
   return {
-    id: `${p.phaseType}-${p.sortOrder}`,
+    id: `${p.phaseType}-${p.phaseState ?? "Neutral"}-${p.sortOrder}`,
     phaseType: p.phaseType,
+    phaseState: p.phaseState ?? "Neutral",
     title: p.title,
     description: p.description,
     keyPoints: p.keyPoints,
@@ -255,6 +282,11 @@ const SOLO_GUIDES: SoloMatchupGuideView[] = RAW.solo.map((g) => {
     masterySections: g.masterySections,
     build: hydrateBuild(g.build),
     runes: hydrateRunes(g.runes),
+    powerSpikes: (g.powerSpikes ?? []).map((p) => ({ side: p.side, when: p.when, note: p.note ?? null })),
+    enemyCooldowns: (g.enemyCooldowns ?? []).map((c) => ({ spell: c.spell, cooldownSeconds: c.cooldownSeconds, note: c.note ?? null, iconUrl: c.iconUrl ?? null })),
+    waveManagement: g.waveManagement
+      ? { level1: g.waveManagement.level1 ?? null, preRecall: g.waveManagement.preRecall ?? null, freezeCondition: g.waveManagement.freezeCondition ?? null, crashTiming: g.waveManagement.crashTiming ?? null, notes: g.waveManagement.notes ?? [] }
+      : null,
     phases: g.phases.map(hydratePhase),
   };
 });
@@ -290,6 +322,11 @@ const BOT_GUIDES: BotLaneMatchupGuideView[] = RAW.bot.map((g) => {
     masterySections: g.masterySections,
     build: hydrateBuild(g.build),
     runes: hydrateRunes(g.runes),
+    powerSpikes: (g.powerSpikes ?? []).map((p) => ({ side: p.side, when: p.when, note: p.note ?? null })),
+    enemyCooldowns: (g.enemyCooldowns ?? []).map((c) => ({ spell: c.spell, cooldownSeconds: c.cooldownSeconds, note: c.note ?? null, iconUrl: c.iconUrl ?? null })),
+    waveManagement: g.waveManagement
+      ? { level1: g.waveManagement.level1 ?? null, preRecall: g.waveManagement.preRecall ?? null, freezeCondition: g.waveManagement.freezeCondition ?? null, crashTiming: g.waveManagement.crashTiming ?? null, notes: g.waveManagement.notes ?? [] }
+      : null,
     phases: g.phases.map(hydrateBotPhase),
   };
 });

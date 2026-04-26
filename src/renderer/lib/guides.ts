@@ -8,16 +8,24 @@ import {
   type ApiBotLanePhase,
   type ApiBuildItem,
   type ApiBuildSummonerSpell,
+  type ApiEnemyCooldown,
   type ApiMatchupBuild,
   type ApiMatchupMasterySection,
   type ApiMatchupRunes,
+  type ApiPowerSpike,
   type ApiRuneEntry,
+  type ApiSituationalEntry,
   type ApiSoloPhase,
+  type ApiWaveManagement,
   type BotLaneMatchupGuideView,
   type SoloMatchupGuideView,
 } from "./api";
 
 export type LaneType = "TOP" | "JUNGLE" | "MID" | "ADC" | "SUPPORT" | "BOTLANE";
+
+export type PhaseState = "neutral" | "behind" | "even" | "ahead";
+
+export type PowerSpikeSide = "ally" | "enemy";
 
 export interface GuideItem {
   id: string;
@@ -38,11 +46,18 @@ export interface GuideSummonerSpell {
   iconUrl?: string;
 }
 
+export interface GuideSituationalEntry {
+  item: GuideItem;
+  when?: string;
+  priority: number;
+}
+
 export interface GuideBuild {
   starter: GuideItem[];
   core: GuideItem[];
   boots?: GuideItem;
-  situational: GuideItem[];
+  buildPath: GuideItem[];
+  situational: GuideSituationalEntry[];
   summoners: GuideSummonerSpell[];
   skillPriority: ("Q" | "W" | "E")[];
   skillOrder: ("Q" | "W" | "E" | "R")[];
@@ -68,6 +83,7 @@ export interface GuideMasterySection {
 
 export interface GuidePhase {
   id: PhaseId;
+  state: PhaseState;
   description: string;
   key_points: string[];
   common_mistakes: string[];
@@ -75,6 +91,27 @@ export interface GuidePhase {
   item_tip?: string;
   adc_focus?: string;
   support_focus?: string;
+}
+
+export interface GuidePowerSpike {
+  side: PowerSpikeSide;
+  when: string;
+  note?: string;
+}
+
+export interface GuideEnemyCooldown {
+  spell: string;
+  cooldownSeconds: number;
+  note?: string;
+  iconUrl?: string;
+}
+
+export interface GuideWaveManagement {
+  level1?: string;
+  preRecall?: string;
+  freezeCondition?: string;
+  crashTiming?: string;
+  notes: string[];
 }
 
 export interface Guide {
@@ -95,6 +132,9 @@ export interface Guide {
   mastery: GuideMasterySection[];
   build?: GuideBuild;
   runes?: GuideRunes;
+  powerSpikes: GuidePowerSpike[];
+  enemyCooldowns: GuideEnemyCooldown[];
+  waveManagement?: GuideWaveManagement;
 }
 
 // =====================================================================
@@ -145,6 +185,22 @@ function mapPhaseId(value: string): PhaseId {
   return PHASE_MAP[value] ?? "early";
 }
 
+const PHASE_STATE_MAP: Record<string, PhaseState> = {
+  Neutral: "neutral",
+  Behind: "behind",
+  Even: "even",
+  Ahead: "ahead",
+};
+
+function mapPhaseState(value: string | undefined): PhaseState {
+  if (!value) return "neutral";
+  return PHASE_STATE_MAP[value] ?? "neutral";
+}
+
+function mapPowerSpikeSide(value: string | undefined): PowerSpikeSide {
+  return value?.toLowerCase() === "enemy" ? "enemy" : "ally";
+}
+
 function mapItem(it: ApiBuildItem): GuideItem {
   return { id: it.id, name: it.name, iconUrl: it.iconUrl ?? undefined };
 }
@@ -168,12 +224,49 @@ function mapBuild(b?: ApiMatchupBuild | null): GuideBuild | undefined {
     starter: b.starter.map(mapItem),
     core: b.core.map(mapItem),
     boots: b.boots ? mapItem(b.boots) : undefined,
-    situational: b.situational.map(mapItem),
+    buildPath: (b.buildPath ?? b.core).map(mapItem),
+    situational: b.situational.map(mapSituationalEntry),
     summoners: b.summoners.map(mapSummoner),
     skillPriority: b.skillPriority as ("Q" | "W" | "E")[],
     skillOrder: b.skillOrder as ("Q" | "W" | "E" | "R")[],
     winRatePct: b.winRate ?? undefined,
     matches: b.matches ?? undefined,
+  };
+}
+
+function mapSituationalEntry(s: ApiSituationalEntry): GuideSituationalEntry {
+  return {
+    item: mapItem(s.item),
+    when: s.when ?? undefined,
+    priority: s.priority,
+  };
+}
+
+function mapPowerSpike(p: ApiPowerSpike): GuidePowerSpike {
+  return {
+    side: mapPowerSpikeSide(p.side),
+    when: p.when,
+    note: p.note ?? undefined,
+  };
+}
+
+function mapEnemyCooldown(c: ApiEnemyCooldown): GuideEnemyCooldown {
+  return {
+    spell: c.spell,
+    cooldownSeconds: c.cooldownSeconds,
+    note: c.note ?? undefined,
+    iconUrl: c.iconUrl ?? undefined,
+  };
+}
+
+function mapWaveManagement(w?: ApiWaveManagement | null): GuideWaveManagement | undefined {
+  if (!w) return undefined;
+  return {
+    level1: w.level1 ?? undefined,
+    preRecall: w.preRecall ?? undefined,
+    freezeCondition: w.freezeCondition ?? undefined,
+    crashTiming: w.crashTiming ?? undefined,
+    notes: w.notes ?? [],
   };
 }
 
@@ -201,6 +294,7 @@ function mapMastery(sections: ApiMatchupMasterySection[]): GuideMasterySection[]
 function mapSoloPhase(p: ApiSoloPhase): GuidePhase {
   return {
     id: mapPhaseId(p.phaseType),
+    state: mapPhaseState(p.phaseState),
     description: p.description,
     key_points: p.keyPoints ?? [],
     common_mistakes: p.commonMistakes ?? [],
@@ -234,6 +328,9 @@ export function mapSoloGuide(view: SoloMatchupGuideView): Guide {
     mastery: mapMastery(view.masterySections ?? []),
     build: mapBuild(view.build),
     runes: mapRunes(view.runes),
+    powerSpikes: (view.powerSpikes ?? []).map(mapPowerSpike),
+    enemyCooldowns: (view.enemyCooldowns ?? []).map(mapEnemyCooldown),
+    waveManagement: mapWaveManagement(view.waveManagement),
   };
 }
 
@@ -256,6 +353,9 @@ export function mapBotGuide(view: BotLaneMatchupGuideView): Guide {
     mastery: mapMastery(view.masterySections ?? []),
     build: mapBuild(view.build),
     runes: mapRunes(view.runes),
+    powerSpikes: (view.powerSpikes ?? []).map(mapPowerSpike),
+    enemyCooldowns: (view.enemyCooldowns ?? []).map(mapEnemyCooldown),
+    waveManagement: mapWaveManagement(view.waveManagement),
   };
 }
 

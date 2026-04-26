@@ -1,4 +1,5 @@
-import type { GuideBuild, GuideItem, GuideRune, GuideRunes } from "../../lib/guides";
+import type { GuideBuild, GuideItem, GuideRune, GuideRunes, GuideSituationalEntry } from "../../lib/guides";
+import { RUNE_TREES, SHARD_ROWS, type RuneTreeDef } from "../../lib/mockData/catalog";
 
 type MockBuild = GuideBuild;
 type MockItem = GuideItem;
@@ -47,33 +48,31 @@ export default function BuildAndRunes({ build, runes }: Props) {
         {build && (
           <div className="lg:col-span-2 space-y-4">
             <Section
-              title="Ordem de Build"
+              title="Ordem de Itens Core"
               subtitle={
                 build.winRatePct !== undefined
                   ? `${build.winRatePct.toFixed(1)}% WR · ${build.matches?.toLocaleString("pt-BR") ?? "-"} jogos`
                   : undefined
               }
             >
-              <BuildOrderRow label="Inicio" items={build.starter} />
-              <div className="mt-3" />
-              <BuildOrderRow
-                label="Core"
-                items={build.core}
-                numbered
+              <CoreBuildOrder
+                starter={build.starter}
+                core={build.core}
+                boots={build.boots}
               />
-              {build.boots && (
-                <>
-                  <div className="mt-3" />
-                  <BuildOrderRow label="Botas" items={[build.boots]} />
-                </>
-              )}
-              {build.situational?.length > 0 && (
-                <>
-                  <div className="mt-3" />
-                  <BuildOrderRow label="Situacional" items={build.situational} />
-                </>
-              )}
             </Section>
+
+            {build.buildPath?.length > 0 && (
+              <Section title="Caminho da Build">
+                <BuildPathChain items={build.buildPath} />
+              </Section>
+            )}
+
+            {build.situational?.length > 0 && (
+              <Section title="Situacional">
+                <SituationalGrid entries={build.situational} />
+              </Section>
+            )}
 
             <Section title="Sumonadores">
               <div className="flex items-center gap-3">
@@ -222,44 +221,115 @@ function ItemIcon({
   );
 }
 
-function BuildOrderRow({
-  label,
-  items,
-  numbered = false,
+function BuildOrderRow(_: { label: string; items: MockItem[]; numbered?: boolean }) {
+  return null;
+}
+void BuildOrderRow;
+
+// --- Core Build Order (Blitz-style: Starting / 1st / 2nd / 3rd / ...) ---
+
+function CoreBuildOrder({
+  starter,
+  core,
+  boots,
 }: {
-  label: string;
-  items: MockItem[];
-  numbered?: boolean;
+  starter: MockItem[];
+  core: MockItem[];
+  boots?: MockItem;
 }) {
+  const slots: { label: string; items: MockItem[] }[] = [];
+  if (starter.length > 0) slots.push({ label: "Início", items: starter });
+
+  const ordered: MockItem[] = [];
+  if (boots) ordered.push(boots);
+  for (const c of core) ordered.push(c);
+
+  ordered.forEach((it, i) => {
+    slots.push({ label: ordinal(i + 1), items: [it] });
+  });
+
   return (
-    <div>
-      <span
-        style={{
-          fontSize: 9,
-          color: "var(--neutral-500)",
-          fontWeight: 700,
-          letterSpacing: "0.12em",
-          textTransform: "uppercase",
-          display: "block",
-          marginBottom: 6,
-        }}
-      >
-        {label}
-      </span>
-      <div className="flex items-center gap-1.5 flex-wrap">
-        {items.map((it, idx) => (
-          <div key={`${it.id}-${idx}`} className="flex items-center gap-1.5">
-            <ItemIcon
-              item={it}
-              size={36}
-              badge={numbered ? `${idx + 1}` : undefined}
-            />
-            {numbered && idx < items.length - 1 && (
-              <span style={{ color: "var(--neutral-700)", fontSize: 12 }}>›</span>
-            )}
+    <div className="flex items-end gap-3 flex-wrap">
+      {slots.map((slot, idx) => (
+        <div key={`${slot.label}-${idx}`} className="flex flex-col items-center gap-1.5">
+          <span
+            style={{
+              fontSize: 10,
+              fontWeight: 700,
+              color: "var(--neutral-500)",
+              letterSpacing: "0.05em",
+              textTransform: "uppercase",
+            }}
+          >
+            {slot.label}
+          </span>
+          <div className="flex items-center gap-1">
+            {slot.items.map((it, i) => (
+              <ItemIcon key={`${it.id}-${i}`} item={it} size={44} />
+            ))}
           </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ordinal(n: number): string {
+  return `${n}º`;
+}
+
+// --- Build Path (linear arrow chain) ---
+
+function BuildPathChain({ items }: { items: MockItem[] }) {
+  return (
+    <div className="flex items-center gap-1 flex-wrap">
+      {items.map((it, idx) => (
+        <div key={`${it.id}-${idx}`} className="flex items-center gap-1">
+          <ItemIcon item={it} size={32} />
+          {idx < items.length - 1 && (
+            <span style={{ color: "var(--neutral-700)", fontSize: 14, fontWeight: 700 }}>›</span>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// --- Situational grid (icons + labelled "when" reasons) ---
+
+function SituationalGrid({ entries }: { entries: GuideSituationalEntry[] }) {
+  const sorted = [...entries].sort((a, b) => a.priority - b.priority);
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-1.5 flex-wrap">
+        {sorted.map((s) => (
+          <ItemIcon key={s.item.id} item={s.item} size={36} />
         ))}
       </div>
+      {sorted.some((s) => s.when) && (
+        <div className="flex flex-col gap-2">
+          {sorted
+            .filter((s) => !!s.when)
+            .map((s) => (
+              <div
+                key={`reason-${s.item.id}`}
+                className="flex items-start gap-2"
+                style={{
+                  background: "var(--neutral-900)",
+                  border: "1px solid var(--neutral-800)",
+                  borderRadius: 6,
+                  padding: "6px 8px",
+                }}
+              >
+                <ItemIcon item={s.item} size={24} />
+                <div style={{ fontSize: 11, color: "var(--neutral-300)", lineHeight: 1.4 }}>
+                  <strong style={{ color: "#fff", marginRight: 4 }}>{s.item.name}:</strong>
+                  {s.when}
+                </div>
+              </div>
+            ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -267,77 +337,186 @@ function BuildOrderRow({
 // --- Runas ---
 
 function RunePage({ runes }: { runes: MockRunes }) {
+  const primaryTree = findTree(runes.primaryTree);
+  const secondaryTree = findTree(runes.secondaryTree);
+  const selectedIds = new Set<string>([
+    ...runes.primary.map((r) => r.id),
+    ...runes.secondary.map((r) => r.id),
+  ]);
+
   return (
-    <div className="space-y-3">
-      <RuneTreeBlock title={runes.primaryTree} runes={runes.primary} keystone />
-      <div style={{ height: 1, background: "var(--neutral-800)" }} />
-      <RuneTreeBlock title={runes.secondaryTree} runes={runes.secondary} />
-      <div style={{ height: 1, background: "var(--neutral-800)" }} />
-      <div>
-        <span
-          style={{
-            fontSize: 9,
-            color: "var(--neutral-500)",
-            fontWeight: 700,
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            display: "block",
-            marginBottom: 6,
-          }}
-        >
-          Fragmentos
-        </span>
-        <div className="flex flex-col gap-1">
-          {runes.shards.map((s, i) => (
-            <span
-              key={i}
-              style={{
-                fontSize: 10,
-                color: "var(--neutral-300)",
-              }}
-            >
-              · {s}
-            </span>
-          ))}
-        </div>
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-3">
+        <RuneTreeFull tree={primaryTree} selectedIds={selectedIds} highlightKeystone />
+        <RuneTreeFull tree={secondaryTree} selectedIds={selectedIds} skipKeystone />
       </div>
+      <div style={{ height: 1, background: "var(--neutral-800)" }} />
+      <ShardRows selectedShards={runes.shards} />
     </div>
   );
 }
 
-function RuneTreeBlock({
-  title,
-  runes,
-  keystone = false,
+function findTree(name: string): RuneTreeDef | undefined {
+  if (!name) return undefined;
+  const lc = name.toLowerCase();
+  return RUNE_TREES.find(
+    (t) => t.key.toLowerCase() === lc || t.name.toLowerCase() === lc,
+  );
+}
+
+function RuneTreeFull({
+  tree,
+  selectedIds,
+  highlightKeystone = false,
+  skipKeystone = false,
 }: {
-  title: string;
-  runes: MockRune[];
-  keystone?: boolean;
+  tree?: RuneTreeDef;
+  selectedIds: Set<string>;
+  highlightKeystone?: boolean;
+  skipKeystone?: boolean;
+}) {
+  if (!tree) return null;
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-2">
+        <img src={tree.iconUrl} alt={tree.name} width={20} height={20} />
+        <span
+          style={{
+            fontSize: 10,
+            fontWeight: 700,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            color: "var(--red-500)",
+          }}
+        >
+          {tree.name}
+        </span>
+      </div>
+
+      {tree.slots.map((row, rowIdx) => {
+        if (skipKeystone && rowIdx === 0) return null;
+        const isKeystoneRow = rowIdx === 0;
+        const size = isKeystoneRow && highlightKeystone ? 44 : 28;
+
+        return (
+          <div
+            key={rowIdx}
+            className="flex items-center gap-2 justify-center"
+          >
+            {row.map((rune) => {
+              const selected = selectedIds.has(rune.id);
+              return (
+                <RuneSlot
+                  key={rune.id}
+                  rune={rune}
+                  size={size}
+                  selected={selected}
+                />
+              );
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function RuneSlot({
+  rune,
+  size,
+  selected,
+}: {
+  rune: MockRune;
+  size: number;
+  selected: boolean;
 }) {
   return (
-    <div>
+    <div
+      title={rune.name}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: "50%",
+        overflow: "hidden",
+        position: "relative",
+        background: selected ? "rgba(229,6,47,0.08)" : "var(--neutral-900)",
+        border: selected ? "2px solid var(--red-500)" : "1px solid var(--neutral-800)",
+        boxShadow: selected ? "0 0 8px rgba(229,6,47,0.4)" : "none",
+        opacity: selected ? 1 : 0.35,
+        filter: selected ? "none" : "grayscale(0.6)",
+        transition: "all 120ms ease",
+        flexShrink: 0,
+      }}
+    >
+      {rune.iconUrl && (
+        <img
+          src={rune.iconUrl}
+          alt={rune.name}
+          width={size}
+          height={size}
+          style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.opacity = "0";
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function ShardRows({ selectedShards }: { selectedShards: string[] }) {
+  const selected = new Set(selectedShards.map((s) => s.toLowerCase()));
+
+  return (
+    <div className="space-y-1.5">
       <span
         style={{
           fontSize: 9,
-          color: "var(--red-500)",
+          color: "var(--neutral-500)",
           fontWeight: 700,
           letterSpacing: "0.12em",
           textTransform: "uppercase",
-          display: "block",
-          marginBottom: 6,
         }}
       >
-        {title}
+        Fragmentos
       </span>
-      <div className="flex items-center gap-1.5 flex-wrap">
-        {runes.map((r, idx) => (
-          <ItemIcon
-            key={r.id}
-            item={r}
-            size={keystone && idx === 0 ? 40 : 28}
-          />
-        ))}
-      </div>
+      {SHARD_ROWS.map((row, rIdx) => (
+        <div key={rIdx} className="flex items-center gap-1.5 justify-center">
+          {row.map((shard) => {
+            const isSelected =
+              selected.has(shard.id.toLowerCase()) ||
+              selected.has(shard.label.toLowerCase());
+            return (
+              <div
+                key={`${rIdx}-${shard.id}`}
+                title={shard.label}
+                style={{
+                  width: 22,
+                  height: 22,
+                  borderRadius: "50%",
+                  overflow: "hidden",
+                  background: "var(--neutral-900)",
+                  border: isSelected
+                    ? "2px solid var(--red-500)"
+                    : "1px solid var(--neutral-800)",
+                  opacity: isSelected ? 1 : 0.35,
+                  filter: isSelected ? "none" : "grayscale(0.6)",
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={shard.iconUrl}
+                  alt={shard.label}
+                  width={22}
+                  height={22}
+                  style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              </div>
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 }

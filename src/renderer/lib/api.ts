@@ -41,11 +41,17 @@ export interface ApiBuildSummonerSpell {
   name: string;
   iconUrl?: string | null;
 }
+export interface ApiSituationalEntry {
+  item: ApiBuildItem;
+  when?: string | null;
+  priority: number;
+}
 export interface ApiMatchupBuild {
   starter: ApiBuildItem[];
   core: ApiBuildItem[];
   boots?: ApiBuildItem | null;
-  situational: ApiBuildItem[];
+  buildPath?: ApiBuildItem[] | null;
+  situational: ApiSituationalEntry[];
   summoners: ApiBuildSummonerSpell[];
   skillPriority: string[];
   skillOrder: string[];
@@ -73,10 +79,32 @@ export interface ApiMatchupMasterySection {
   bullets: string[];
 }
 
+export interface ApiPowerSpike {
+  side: string;
+  when: string;
+  note?: string | null;
+}
+
+export interface ApiEnemyCooldown {
+  spell: string;
+  cooldownSeconds: number;
+  note?: string | null;
+  iconUrl?: string | null;
+}
+
+export interface ApiWaveManagement {
+  level1?: string | null;
+  preRecall?: string | null;
+  freezeCondition?: string | null;
+  crashTiming?: string | null;
+  notes: string[];
+}
+
 // ===== Solo guides =====
 export interface ApiSoloPhase {
   id: string;
   phaseType: string;
+  phaseState: string;
   title: string;
   description: string;
   keyPoints: string[];
@@ -110,6 +138,9 @@ export interface SoloMatchupGuideView extends SoloMatchupGuideListItem {
   runes?: ApiMatchupRunes | null;
   masterySections: ApiMatchupMasterySection[];
   tips: string[];
+  powerSpikes: ApiPowerSpike[];
+  enemyCooldowns: ApiEnemyCooldown[];
+  waveManagement?: ApiWaveManagement | null;
   phases: ApiSoloPhase[];
 }
 
@@ -148,6 +179,9 @@ export interface BotLaneMatchupGuideView extends BotLaneMatchupGuideListItem {
   runes?: ApiMatchupRunes | null;
   masterySections: ApiMatchupMasterySection[];
   tips: string[];
+  powerSpikes: ApiPowerSpike[];
+  enemyCooldowns: ApiEnemyCooldown[];
+  waveManagement?: ApiWaveManagement | null;
   phases: ApiBotLanePhase[];
 }
 

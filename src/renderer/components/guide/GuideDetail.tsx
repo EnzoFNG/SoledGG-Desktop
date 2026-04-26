@@ -8,6 +8,11 @@ import PhaseCard from "./PhaseCard";
 import MasterySection from "./MasterySection";
 import FavoriteButton from "./FavoriteButton";
 import BuildAndRunes from "./BuildAndRunes";
+import {
+  EnemyCooldownsCard,
+  PowerSpikesCard,
+  WaveManagementCard,
+} from "./StrategicSections";
 
 interface Props {
   guide: Guide;
@@ -26,9 +31,24 @@ export default function GuideDetail({ guide, isBotLane = false, onBack }: Props)
     [guide.phases],
   );
 
-  const filteredPhases = activePhase
-    ? sortedPhases.filter((p) => p.id === activePhase)
-    : sortedPhases;
+  const groupedPhases = useMemo(() => {
+    const groups = new Map<PhaseId, typeof sortedPhases>();
+    for (const phase of sortedPhases) {
+      const list = groups.get(phase.id) ?? [];
+      list.push(phase);
+      groups.set(phase.id, list);
+    }
+    return Array.from(groups.entries());
+  }, [sortedPhases]);
+
+  const filteredGroups = activePhase
+    ? groupedPhases.filter(([id]) => id === activePhase)
+    : groupedPhases;
+
+  const timelinePhases = useMemo(
+    () => groupedPhases.map(([, variants]) => variants[0]),
+    [groupedPhases],
+  );
 
   return (
     <div className="space-y-8">
@@ -59,9 +79,9 @@ export default function GuideDetail({ guide, isBotLane = false, onBack }: Props)
 
       <MatchupHeader guide={guide} isBotLane={isBotLane} />
 
-      {sortedPhases.length > 0 && (
+      {timelinePhases.length > 0 && (
         <PhaseTimeline
-          phases={sortedPhases}
+          phases={timelinePhases}
           activePhase={activePhase}
           onPhaseSelect={(p) => setActivePhase(activePhase === p ? null : p)}
         />
@@ -73,9 +93,20 @@ export default function GuideDetail({ guide, isBotLane = false, onBack }: Props)
        
       <BuildAndRunes build={guide.build} runes={guide.runes} />
 
+      {guide.powerSpikes.length > 0 && <PowerSpikesCard spikes={guide.powerSpikes} />}
+      {guide.enemyCooldowns.length > 0 && (
+        <EnemyCooldownsCard cooldowns={guide.enemyCooldowns} />
+      )}
+      {guide.waveManagement && <WaveManagementCard wave={guide.waveManagement} />}
+
       <div className="space-y-3">
-        {filteredPhases.map((phase) => (
-          <PhaseCard key={phase.id} phase={phase} isBotLane={isBotLane} />
+        {filteredGroups.map(([phaseId, variants]) => (
+          <PhaseCard
+            key={phaseId}
+            phaseId={phaseId}
+            variants={variants}
+            isBotLane={isBotLane}
+          />
         ))}
       </div>
     </div>

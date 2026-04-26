@@ -224,6 +224,152 @@ export const RUNES: Record<string, CatalogRune> = {
 };
 
 // ---------------------------------------------------------------------
+// Full rune trees (used to render every slot like Blitz, with selected
+// vs unselected styling). Each tree has 4 slots: keystone + 3 minor rows.
+// IDs match Data Dragon perk ids.
+// ---------------------------------------------------------------------
+
+export interface RuneTreeDef {
+  id: number;
+  key: string;
+  name: string;
+  iconUrl: string;
+  slots: CatalogRune[][]; // [keystoneRow, row1, row2, row3]
+}
+
+const TREE_ICON = (path: string) =>
+  `https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/styles/${path}`;
+
+export const RUNE_TREES: RuneTreeDef[] = [
+  {
+    id: 8000,
+    key: "Precision",
+    name: "Precision",
+    iconUrl: TREE_ICON("7201_precision.png"),
+    slots: [
+      [RUNES.pressTheAttack, RUNES.lethalTempo, RUNES.fleetFootwork, RUNES.conqueror],
+      [RUNES.presenceOfMind, R("9101", "Overheal", "Precision", "styles/precision/overheal.png"), RUNES.triumph],
+      [RUNES.legendAlacrity, RUNES.legendBloodline, R("9105", "Legend: Tenacity", "Precision", "styles/precision/legendtenacity/legendtenacity.png")],
+      [RUNES.coupDeGrace, RUNES.cutdown, RUNES.lastStand],
+    ],
+  },
+  {
+    id: 8100,
+    key: "Domination",
+    name: "Domination",
+    iconUrl: TREE_ICON("7200_domination.png"),
+    slots: [
+      [RUNES.electrocute, RUNES.darkHarvest, RUNES.hailOfBlades],
+      [
+        RUNES.tasteOfBlood,
+        RUNES.suddenImpact,
+        R("8136", "Cheap Shot", "Domination", "styles/domination/cheapshot/cheapshot.png"),
+      ],
+      [
+        R("8120", "Zombie Ward", "Domination", "styles/domination/zombieward/zombieward.png"),
+        RUNES.eyeballCollection,
+        R("8137", "Ghost Poro", "Domination", "styles/domination/ghostporo/ghostporo.png"),
+      ],
+      [RUNES.treasureHunter, RUNES.relentlessHunter, RUNES.ultimateHunter],
+    ],
+  },
+  {
+    id: 8200,
+    key: "Sorcery",
+    name: "Sorcery",
+    iconUrl: TREE_ICON("7202_sorcery.png"),
+    slots: [
+      [RUNES.summonAery, RUNES.arcaneComet, RUNES.phaseRush],
+      [
+        RUNES.manaflowBand,
+        R("8275", "Nimbus Cloak", "Sorcery", "styles/sorcery/nimbuscloak/6361.png"),
+        R("8232", "Nullifying Orb", "Sorcery", "styles/sorcery/nullifyingorb/pokeshield.png"),
+      ],
+      [
+        RUNES.transcendence,
+        R("8224", "Celerity", "Sorcery", "styles/sorcery/celerity/celerityicon.png"),
+        RUNES.absoluteFocus,
+      ],
+      [RUNES.scorch, R("8234", "Waterwalking", "Sorcery", "styles/sorcery/waterwalking/waterwalking.png"), RUNES.gatheringStorm],
+    ],
+  },
+  {
+    id: 8400,
+    key: "Resolve",
+    name: "Resolve",
+    iconUrl: TREE_ICON("7204_resolve.png"),
+    slots: [
+      [RUNES.graspOfTheUndying, RUNES.aftershock, RUNES.guardian],
+      [RUNES.demolish, RUNES.shieldBash, R("8463", "Font of Life", "Resolve", "styles/resolve/fontoflife/fontoflife.png")],
+      [
+        RUNES.conditioning,
+        RUNES.secondWind,
+        R("8401", "Bone Plating", "Resolve", "styles/resolve/boneplating/boneplating.png"),
+      ],
+      [RUNES.overgrowth, R("8453", "Revitalize", "Resolve", "styles/resolve/revitalize/revitalize.png"), RUNES.unflinching],
+    ],
+  },
+  {
+    id: 8300,
+    key: "Inspiration",
+    name: "Inspiration",
+    iconUrl: TREE_ICON("7203_whimsy.png"),
+    slots: [
+      [RUNES.glacialAugment, RUNES.firstStrike, R("8360", "Unsealed Spellbook", "Inspiration", "styles/inspiration/unsealedspellbook/unsealedspellbook.png")],
+      [
+        R("8306", "Hextech Flashtraption", "Inspiration", "styles/inspiration/hextechflashtraption/hextechflashtraption.png"),
+        RUNES.magicalFootwear,
+        R("8316", "Perfect Timing", "Inspiration", "styles/inspiration/perfecttiming/perfecttiming.png"),
+      ],
+      [
+        R("8313", "Triple Tonic", "Inspiration", "styles/inspiration/tripletonic/tripletonic.png"),
+        R("8321", "Future's Market", "Inspiration", "styles/inspiration/futuresmarket/futuresmarket.png"),
+        R("8352", "Time Warp Tonic", "Inspiration", "styles/inspiration/timewarptonic/timewarptonic.png"),
+      ],
+      [
+        RUNES.biscuit,
+        RUNES.cosmicInsight,
+        R("8410", "Approach Velocity", "Inspiration", "styles/inspiration/approachvelocity/approachvelocity.png"),
+      ],
+    ],
+  },
+];
+
+export const RUNE_TREES_MAP: Record<string, RuneTreeDef> = Object.fromEntries(
+  RUNE_TREES.map((t) => [t.key, t]),
+);
+
+// Shards (offense / flex / defense) for the 3 small slot rows below the trees.
+export interface ShardSlotDef {
+  id: string;
+  label: string;
+  iconUrl: string;
+}
+const SHARD = (id: string, label: string, file: string): ShardSlotDef => ({
+  id,
+  label,
+  iconUrl: `https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/statmods/${file}`,
+});
+
+export const SHARD_ROWS: ShardSlotDef[][] = [
+  [
+    SHARD("AdaptiveForce", "Adaptive Force", "statmodsadaptiveforceicon.png"),
+    SHARD("AttackSpeed", "Attack Speed", "statmodsattackspeedicon.png"),
+    SHARD("CDR", "Ability Haste", "statmodscdrscalingicon.png"),
+  ],
+  [
+    SHARD("AdaptiveForce2", "Adaptive Force", "statmodsadaptiveforceicon.png"),
+    SHARD("MoveSpeed", "Move Speed", "statmodsmovementspeedicon.png"),
+    SHARD("HealthScaling", "Health (Scaling)", "statmodshealthscalingicon.png"),
+  ],
+  [
+    SHARD("HealthFlat", "Health", "statmodshealthplusicon.png"),
+    SHARD("Tenacity", "Tenacity & Slow Resist", "statmodstenacityicon.png"),
+    SHARD("HealthScaling2", "Health (Scaling)", "statmodshealthscalingicon.png"),
+  ],
+];
+
+// ---------------------------------------------------------------------
 // Champions
 // ---------------------------------------------------------------------
 const C = (
