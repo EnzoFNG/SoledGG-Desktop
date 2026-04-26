@@ -1,4 +1,4 @@
-import type { GuideBuild, GuideItem, GuideRune, GuideRunes, GuideSituationalEntry } from "../../lib/guides";
+import type { GuideBuild, GuideItem, GuideRune, GuideRunes, GuideSituationalEntry, GuideSituationalRuneEntry } from "../../lib/guides";
 import { RUNE_TREES, SHARD_ROWS, type RuneTreeDef } from "../../lib/mockData/catalog";
 
 type MockBuild = GuideBuild;
@@ -346,12 +346,27 @@ function RunePage({ runes }: { runes: MockRunes }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3">
-        <RuneTreeFull tree={primaryTree} selectedIds={selectedIds} highlightKeystone />
-        <RuneTreeFull tree={secondaryTree} selectedIds={selectedIds} skipKeystone />
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 12,
+          alignItems: "start",
+        }}
+      >
+        <div style={{ minWidth: 0 }}>
+          <RuneTreeFull tree={primaryTree} selectedIds={selectedIds} highlightKeystone />
+        </div>
+        <div style={{ minWidth: 0 }} className="space-y-3">
+          <RuneTreeFull tree={secondaryTree} selectedIds={selectedIds} skipKeystone />
+          <div style={{ height: 1, background: "var(--neutral-800)", margin: "4px 0" }} />
+          <ShardRows selectedShards={runes.shards} />
+        </div>
       </div>
-      <div style={{ height: 1, background: "var(--neutral-800)" }} />
-      <ShardRows selectedShards={runes.shards} />
+
+      {runes.situational?.length > 0 && (
+        <SituationalRunes entries={runes.situational} />
+      )}
     </div>
   );
 }
@@ -378,9 +393,9 @@ function RuneTreeFull({
   if (!tree) return null;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2" style={{ minWidth: 0 }}>
       <div className="flex items-center gap-2">
-        <img src={tree.iconUrl} alt={tree.name} width={20} height={20} />
+        <img src={tree.iconUrl} alt={tree.name} width={18} height={18} />
         <span
           style={{
             fontSize: 10,
@@ -397,24 +412,27 @@ function RuneTreeFull({
       {tree.slots.map((row, rowIdx) => {
         if (skipKeystone && rowIdx === 0) return null;
         const isKeystoneRow = rowIdx === 0;
-        const size = isKeystoneRow && highlightKeystone ? 44 : 28;
+        const size = isKeystoneRow && highlightKeystone ? 38 : 24;
 
         return (
           <div
             key={rowIdx}
-            className="flex items-center gap-2 justify-center"
+            style={{
+              display: "grid",
+              gridTemplateColumns: `repeat(${row.length}, 1fr)`,
+              gap: 6,
+              justifyItems: "center",
+              alignItems: "center",
+            }}
           >
-            {row.map((rune) => {
-              const selected = selectedIds.has(rune.id);
-              return (
-                <RuneSlot
-                  key={rune.id}
-                  rune={rune}
-                  size={size}
-                  selected={selected}
-                />
-              );
-            })}
+            {row.map((rune) => (
+              <RuneSlot
+                key={rune.id}
+                rune={rune}
+                size={size}
+                selected={selectedIds.has(rune.id)}
+              />
+            ))}
           </div>
         );
       })}
@@ -442,7 +460,7 @@ function RuneSlot({
         position: "relative",
         background: selected ? "rgba(229,6,47,0.08)" : "var(--neutral-900)",
         border: selected ? "2px solid var(--red-500)" : "1px solid var(--neutral-800)",
-        boxShadow: selected ? "0 0 8px rgba(229,6,47,0.4)" : "none",
+        boxShadow: selected ? "0 0 6px rgba(229,6,47,0.35)" : "none",
         opacity: selected ? 1 : 0.35,
         filter: selected ? "none" : "grayscale(0.6)",
         transition: "all 120ms ease",
@@ -482,7 +500,15 @@ function ShardRows({ selectedShards }: { selectedShards: string[] }) {
         Fragmentos
       </span>
       {SHARD_ROWS.map((row, rIdx) => (
-        <div key={rIdx} className="flex items-center gap-1.5 justify-center">
+        <div
+          key={rIdx}
+          style={{
+            display: "grid",
+            gridTemplateColumns: `repeat(${row.length}, 1fr)`,
+            gap: 6,
+            justifyItems: "center",
+          }}
+        >
           {row.map((shard) => {
             const isSelected =
               selected.has(shard.id.toLowerCase()) ||
@@ -517,6 +543,51 @@ function ShardRows({ selectedShards }: { selectedShards: string[] }) {
           })}
         </div>
       ))}
+    </div>
+  );
+}
+
+function SituationalRunes({ entries }: { entries: GuideSituationalRuneEntry[] }) {
+  const sorted = [...entries].sort((a, b) => a.priority - b.priority);
+  return (
+    <div
+      style={{
+        borderTop: "1px solid var(--neutral-800)",
+        paddingTop: 12,
+      }}
+      className="space-y-2"
+    >
+      <span
+        style={{
+          fontSize: 9,
+          color: "var(--neutral-500)",
+          fontWeight: 700,
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+        }}
+      >
+        Runas Situacionais
+      </span>
+      <div className="flex flex-col gap-1.5">
+        {sorted.map((s) => (
+          <div
+            key={`rune-${s.rune.id}`}
+            className="flex items-start gap-2"
+            style={{
+              background: "var(--neutral-900)",
+              border: "1px solid var(--neutral-800)",
+              borderRadius: 6,
+              padding: "6px 8px",
+            }}
+          >
+            <RuneSlot rune={s.rune} size={22} selected />
+            <div style={{ fontSize: 11, color: "var(--neutral-300)", lineHeight: 1.4, minWidth: 0 }}>
+              <strong style={{ color: "#fff", marginRight: 4 }}>{s.rune.name}:</strong>
+              {s.when}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

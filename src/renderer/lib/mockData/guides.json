@@ -102,6 +102,28 @@
           "Adaptive Force",
           "Adaptive Force",
           "Health"
+        ],
+        "situational": [
+          {
+            "runeId": "lethalTempo",
+            "when": "Lutas estendidas vs bruisers/tanks com sustain (>3s de auto-attack).",
+            "priority": 0
+          },
+          {
+            "runeId": "fleetFootwork",
+            "when": "Matchup de poke pesado — você precisa do heal de sustain.",
+            "priority": 1
+          },
+          {
+            "runeId": "aftershock",
+            "when": "Você é tank engager com hard CC (Leona, Maokai, Naut).",
+            "priority": 2
+          },
+          {
+            "runeId": "guardian",
+            "when": "Você está protegendo carry frágil (Lulu, Karma, Yuumi).",
+            "priority": 3
+          }
         ]
       },
       "masterySections": [
@@ -420,6 +442,28 @@
           "Adaptive Force",
           "Adaptive Force",
           "Health"
+        ],
+        "situational": [
+          {
+            "runeId": "lethalTempo",
+            "when": "Lutas estendidas vs bruisers/tanks com sustain (>3s de auto-attack).",
+            "priority": 0
+          },
+          {
+            "runeId": "fleetFootwork",
+            "when": "Matchup de poke pesado — você precisa do heal de sustain.",
+            "priority": 1
+          },
+          {
+            "runeId": "aftershock",
+            "when": "Você é tank engager com hard CC (Leona, Maokai, Naut).",
+            "priority": 2
+          },
+          {
+            "runeId": "guardian",
+            "when": "Você está protegendo carry frágil (Lulu, Karma, Yuumi).",
+            "priority": 3
+          }
         ]
       },
       "masterySections": [
@@ -716,6 +760,28 @@
           "Adaptive Force",
           "Adaptive Force",
           "Magic Resist"
+        ],
+        "situational": [
+          {
+            "runeId": "lethalTempo",
+            "when": "Lutas estendidas vs bruisers/tanks com sustain (>3s de auto-attack).",
+            "priority": 0
+          },
+          {
+            "runeId": "fleetFootwork",
+            "when": "Matchup de poke pesado — você precisa do heal de sustain.",
+            "priority": 1
+          },
+          {
+            "runeId": "aftershock",
+            "when": "Você é tank engager com hard CC (Leona, Maokai, Naut).",
+            "priority": 2
+          },
+          {
+            "runeId": "guardian",
+            "when": "Você está protegendo carry frágil (Lulu, Karma, Yuumi).",
+            "priority": 3
+          }
         ]
       },
       "masterySections": [
@@ -1011,6 +1077,28 @@
           "Adaptive Force",
           "Adaptive Force",
           "Health"
+        ],
+        "situational": [
+          {
+            "runeId": "darkHarvest",
+            "when": "Você consegue stackar (lane lenta, scaling, jungle farm).",
+            "priority": 0
+          },
+          {
+            "runeId": "hailOfBlades",
+            "when": "Você é burst de auto-attacks curto (Kalista, Kayn AD, Kha'Zix).",
+            "priority": 1
+          },
+          {
+            "runeId": "lethalTempo",
+            "when": "Lutas estendidas vs bruisers/tanks com sustain (>3s de auto-attack).",
+            "priority": 2
+          },
+          {
+            "runeId": "fleetFootwork",
+            "when": "Matchup de poke pesado — você precisa do heal de sustain.",
+            "priority": 3
+          }
         ]
       },
       "masterySections": [
@@ -1305,6 +1393,28 @@
           "Attack Speed",
           "Adaptive Force",
           "Health"
+        ],
+        "situational": [
+          {
+            "runeId": "lethalTempo",
+            "when": "Lutas estendidas vs bruisers/tanks com sustain (>3s de auto-attack).",
+            "priority": 0
+          },
+          {
+            "runeId": "fleetFootwork",
+            "when": "Matchup de poke pesado — você precisa do heal de sustain.",
+            "priority": 1
+          },
+          {
+            "runeId": "darkHarvest",
+            "when": "Você consegue stackar (lane lenta, scaling, jungle farm).",
+            "priority": 2
+          },
+          {
+            "runeId": "hailOfBlades",
+            "when": "Você é burst de auto-attacks curto (Kalista, Kayn AD, Kha'Zix).",
+            "priority": 3
+          }
         ]
       },
       "masterySections": [
@@ -1599,6 +1709,28 @@
           "Attack Speed",
           "Adaptive Force",
           "Health"
+        ],
+        "situational": [
+          {
+            "runeId": "lethalTempo",
+            "when": "Lutas estendidas vs bruisers/tanks com sustain (>3s de auto-attack).",
+            "priority": 0
+          },
+          {
+            "runeId": "fleetFootwork",
+            "when": "Matchup de poke pesado — você precisa do heal de sustain.",
+            "priority": 1
+          },
+          {
+            "runeId": "aftershock",
+            "when": "Você é tank engager com hard CC (Leona, Maokai, Naut).",
+            "priority": 2
+          },
+          {
+            "runeId": "guardian",
+            "when": "Você está protegendo carry frágil (Lulu, Karma, Yuumi).",
+            "priority": 3
+          }
         ]
       },
       "masterySections": [
@@ -1892,6 +2024,23 @@
           "Adaptive Force",
           "Adaptive Force",
           "Magic Resist"
+        ],
+        "situational": [
+          {
+            "runeId": "darkHarvest",
+            "when": "Você consegue stackar (lane lenta, scaling, jungle farm).",
+            "priority": 0
+          },
+          {
+            "runeId": "hailOfBlades",
+            "when": "Você é burst de auto-attacks curto (Kalista, Kayn AD, Kha'Zix).",
+            "priority": 1
+          },
+          {
+            "runeId": "phaseRush",
+            "when": "Você precisa de mobilidade pós-combo (Hwei, Ryze, Vladimir).",
+            "priority": 2
+          }
         ]
       },
       "masterySections": [
@@ -2186,6 +2335,18 @@
           "Adaptive Force",
           "Adaptive Force",
           "Magic Resist"
+        ],
+        "situational": [
+          {
+            "runeId": "phaseRush",
+            "when": "Você precisa de mobilidade pós-combo (Hwei, Ryze, Vladimir).",
+            "priority": 0
+          },
+          {
+            "runeId": "magicalFootwear",
+            "when": "Lane segura — 350g economizados valem mais que 10 min de boots.",
+            "priority": 1
+          }
         ]
       },
       "masterySections": [
@@ -2480,6 +2641,23 @@
           "Adaptive Force",
           "Adaptive Force",
           "Magic Resist"
+        ],
+        "situational": [
+          {
+            "runeId": "darkHarvest",
+            "when": "Você consegue stackar (lane lenta, scaling, jungle farm).",
+            "priority": 0
+          },
+          {
+            "runeId": "hailOfBlades",
+            "when": "Você é burst de auto-attacks curto (Kalista, Kayn AD, Kha'Zix).",
+            "priority": 1
+          },
+          {
+            "runeId": "phaseRush",
+            "when": "Você precisa de mobilidade pós-combo (Hwei, Ryze, Vladimir).",
+            "priority": 2
+          }
         ]
       },
       "masterySections": [
@@ -2776,6 +2954,23 @@
           "Attack Speed",
           "Adaptive Force",
           "Health"
+        ],
+        "situational": [
+          {
+            "runeId": "fleetFootwork",
+            "when": "Matchup de poke pesado — você precisa do heal de sustain.",
+            "priority": 0
+          },
+          {
+            "runeId": "darkHarvest",
+            "when": "Você consegue stackar (lane lenta, scaling, jungle farm).",
+            "priority": 1
+          },
+          {
+            "runeId": "hailOfBlades",
+            "when": "Você é burst de auto-attacks curto (Kalista, Kayn AD, Kha'Zix).",
+            "priority": 2
+          }
         ]
       },
       "masterySections": [
@@ -3071,6 +3266,23 @@
           "Attack Speed",
           "Adaptive Force",
           "Health"
+        ],
+        "situational": [
+          {
+            "runeId": "lethalTempo",
+            "when": "Lutas estendidas vs bruisers/tanks com sustain (>3s de auto-attack).",
+            "priority": 0
+          },
+          {
+            "runeId": "fleetFootwork",
+            "when": "Matchup de poke pesado — você precisa do heal de sustain.",
+            "priority": 1
+          },
+          {
+            "runeId": "phaseRush",
+            "when": "Você precisa de mobilidade pós-combo (Hwei, Ryze, Vladimir).",
+            "priority": 2
+          }
         ]
       },
       "masterySections": [
@@ -3366,6 +3578,28 @@
           "Attack Speed",
           "Adaptive Force",
           "Health"
+        ],
+        "situational": [
+          {
+            "runeId": "lethalTempo",
+            "when": "Lutas estendidas vs bruisers/tanks com sustain (>3s de auto-attack).",
+            "priority": 0
+          },
+          {
+            "runeId": "fleetFootwork",
+            "when": "Matchup de poke pesado — você precisa do heal de sustain.",
+            "priority": 1
+          },
+          {
+            "runeId": "darkHarvest",
+            "when": "Você consegue stackar (lane lenta, scaling, jungle farm).",
+            "priority": 2
+          },
+          {
+            "runeId": "hailOfBlades",
+            "when": "Você é burst de auto-attacks curto (Kalista, Kayn AD, Kha'Zix).",
+            "priority": 3
+          }
         ]
       },
       "masterySections": [

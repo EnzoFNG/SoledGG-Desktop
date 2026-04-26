@@ -87,12 +87,15 @@ interface RawBuild {
   matches?: number;
 }
 
+type RawSituationalRune = string | { runeId: string; when?: string; priority?: number };
+
 interface RawRunes {
   primaryTree: string;
   primary: string[];
   secondaryTree: string;
   secondary: string[];
   shards: string[];
+  situational?: RawSituationalRune[];
   winRate?: number;
   matches?: number;
 }
@@ -216,6 +219,17 @@ function hydrateBuild(b: RawBuild): ApiMatchupBuild {
   };
 }
 
+function hydrateSituationalRune(s: RawSituationalRune, idx: number): import("./api").ApiSituationalRuneEntry {
+  if (typeof s === "string") {
+    return { rune: runeRef(s), when: null, priority: idx };
+  }
+  return {
+    rune: runeRef(s.runeId),
+    when: s.when ?? null,
+    priority: s.priority ?? idx,
+  };
+}
+
 function hydrateRunes(r: RawRunes): ApiMatchupRunes {
   return {
     primaryTree: r.primaryTree,
@@ -223,6 +237,7 @@ function hydrateRunes(r: RawRunes): ApiMatchupRunes {
     secondaryTree: r.secondaryTree,
     secondary: r.secondary.map(runeRef),
     shards: r.shards,
+    situational: (r.situational ?? []).map(hydrateSituationalRune),
     winRate: r.winRate ?? null,
     matches: r.matches ?? null,
   };

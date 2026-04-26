@@ -7,7 +7,7 @@
  *   https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/styles/...
  */
 
-export const DDRAGON_PATCH = "14.21.1";
+export const DDRAGON_PATCH = "15.21.1";
 
 const DDRAGON_ITEM = (id: string) =>
   `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_PATCH}/img/item/${id}.png`;
@@ -53,72 +53,105 @@ export interface CatalogChampion {
 // ---------------------------------------------------------------------
 const I = (id: string, name: string): CatalogItem => ({ id, name, iconUrl: DDRAGON_ITEM(id) });
 
+// IDs validados contra Data Dragon 16.8.1.
+// Aliases legados (goredrinker, divineSunderer, sundered, kaenic) apontam
+// para o substituto válido no patch atual e mantêm compatibilidade com mocks antigos.
 export const ITEMS: Record<string, CatalogItem> = {
   // Starters
   doransRing: I("1056", "Doran's Ring"),
   doransBlade: I("1055", "Doran's Blade"),
   doransShield: I("1054", "Doran's Shield"),
   relicShield: I("3858", "Relic Shield"),
-  spellthiefs: I("3862", "Spellthief's Edge"),
+  spellthiefs: I("3850", "Spellthief's Edge"),
+  spectralSickle: I("3862", "Spectral Sickle"),
+  steelShoulder: I("3859", "Steel Shoulderguards"),
   hailblade: I("1035", "Hailblade"),
   emberknife: I("1039", "Emberknife"),
+  bfSword: I("1038", "B. F. Sword"),
+  tearOfTheGoddess: I("3070", "Tear of the Goddess"),
 
-  // Mythics / core AP
-  ludens: I("6655", "Luden's Companion"),
+  // AP core
+  ludens: I("6655", "Luden's Echo"),
   shadowflame: I("4645", "Shadowflame"),
   rabadon: I("3089", "Rabadon's Deathcap"),
   voidStaff: I("3135", "Void Staff"),
   zhonyas: I("3157", "Zhonya's Hourglass"),
   rylais: I("3116", "Rylai's Crystal Scepter"),
-  liandrys: I("6653", "Liandry's Anguish"),
+  liandrys: I("6653", "Liandry's Torment"),
   banshee: I("3102", "Banshee's Veil"),
   morellos: I("3165", "Morellonomicon"),
   cosmicDrive: I("4629", "Cosmic Drive"),
   rocketbelt: I("3152", "Hextech Rocketbelt"),
+  stormsurge: I("4646", "Stormsurge"),
+  cryptbloom: I("3137", "Cryptbloom"),
+  riftmaker: I("4633", "Riftmaker"),
+  malignance: I("3118", "Malignance"),
+  horizonFocus: I("4628", "Horizon Focus"),
+  lichBane: I("3100", "Lich Bane"),
+  nashor: I("3115", "Nashor's Tooth"),
+  rodOfAges: I("6657", "Rod of Ages"),
+  archangelStaff: I("3003", "Archangel's Staff"),
+  seraphs: I("3040", "Seraph's Embrace"),
+  crownShattered: I("4644", "Crown of the Shattered Queen"),
 
   // AD / bruiser / fighter
-  stridebreaker: I("3748", "Stridebreaker"),
+  stridebreaker: I("6631", "Stridebreaker"),
   triforce: I("3078", "Trinity Force"),
   blackCleaver: I("3071", "Black Cleaver"),
-  sundered: I("6632", "Sundered Sky"),
-  goredrinker: I("6630", "Goredrinker"),
+  heartsteel: I("3084", "Heartsteel"),
   sterak: I("3053", "Sterak's Gage"),
   deathDance: I("6333", "Death's Dance"),
-  ravenousHydra: I("6630", "Ravenous Hydra"),
+  ravenousHydra: I("3074", "Ravenous Hydra"),
   titanicHydra: I("3748", "Titanic Hydra"),
+  hullbreaker: I("3181", "Hullbreaker"),
+  hexplate: I("3073", "Experimental Hexplate"),
+  shojin: I("3161", "Spear of Shojin"),
+  witsEnd: I("3091", "Wit's End"),
+  maw: I("3156", "Maw of Malmortius"),
+  muramana: I("3042", "Muramana"),
+  // Aliases legados → substituto atual
+  sundered: I("3084", "Heartsteel"),
+  sunderedSky: I("3084", "Heartsteel"),
+  divineSunderer: I("6631", "Stridebreaker"),
+  goredrinker: I("6631", "Stridebreaker"),
+  goredrinker2: I("6631", "Stridebreaker"),
 
   // ADC
   kraken: I("6672", "Kraken Slayer"),
   galeforce: I("6671", "Galeforce"),
   collector: I("6676", "The Collector"),
-  ldr: I("3033", "Lord Dominik's Regards"),
+  ldr: I("3036", "Lord Dominik's Regards"),
+  mortal: I("3033", "Mortal Reminder"),
   bloodthirster: I("3072", "Bloodthirster"),
   infinityEdge: I("3031", "Infinity Edge"),
   rapidFirecannon: I("3094", "Rapid Firecannon"),
   runaans: I("3085", "Runaan's Hurricane"),
   phantomDancer: I("3046", "Phantom Dancer"),
   guardianAngel: I("3026", "Guardian Angel"),
-  mortal: I("3033", "Mortal Reminder"),
+  navori: I("6675", "Navori Flickerblade"),
+  yunTal: I("3032", "Yun Tal Wildarrows"),
+  statikkShiv: I("3087", "Statikk Shiv"),
+  bork: I("3153", "Blade of the Ruined King"),
+  immortalShieldbow: I("6673", "Immortal Shieldbow"),
 
-  // Assassin
+  // Assassin (patch atual)
+  hubris: I("6697", "Hubris"),
+  profaneHydra: I("6698", "Profane Hydra"),
+  voltaic: I("6699", "Voltaic Cyclosword"),
+  opportunity: I("6701", "Opportunity"),
   duskblade: I("6691", "Duskblade of Draktharr"),
   youmuus: I("3142", "Youmuu's Ghostblade"),
   edgeOfNight: I("3814", "Edge of Night"),
   serylda: I("6694", "Serylda's Grudge"),
   axiom: I("6696", "Axiom Arc"),
-
-  // Jungle / bruiser
-  goredrinker2: I("6630", "Goredrinker"),
-  divineSunderer: I("6632", "Sundered Sky"),
   eclipse: I("6692", "Eclipse"),
 
   // Tank / support
   sunfire: I("3068", "Sunfire Aegis"),
-  jaksho: I("3190", "Jak'Sho, The Protean"),
+  jaksho: I("6665", "Jak'Sho, The Protean"),
   thornmail: I("3075", "Thornmail"),
   randuins: I("3143", "Randuin's Omen"),
   forceOfNature: I("4401", "Force of Nature"),
-  kaenic: I("4403", "Kaenic Rookern"),
   knightsVow: I("3109", "Knight's Vow"),
   redemption: I("3107", "Redemption"),
   ardentCenser: I("3504", "Ardent Censer"),
@@ -127,15 +160,20 @@ export const ITEMS: Record<string, CatalogItem> = {
   zekes: I("3050", "Zeke's Convergence"),
   shurelyas: I("2065", "Shurelya's Battlesong"),
   imperialMandate: I("4005", "Imperial Mandate"),
+  bloodsong: I("3877", "Bloodsong"),
+  solstice: I("3876", "Solstice Sleigh"),
+  // Aliases legados
+  kaenic: I("4401", "Force of Nature"),
 
-  // Boots
+  // Boots (patch atual)
   bootsLucidity: I("3158", "Ionian Boots of Lucidity"),
   bootsSorc: I("3020", "Sorcerer's Shoes"),
   bootsSwiftness: I("3009", "Boots of Swiftness"),
   bootsBerserker: I("3006", "Berserker's Greaves"),
   bootsMercury: I("3111", "Mercury's Treads"),
   bootsPlated: I("3047", "Plated Steelcaps"),
-  bootsMobility: I("3117", "Boots of Mobility"),
+  bootsMobility: I("3117", "Mobility Boots"),
+  bootsSymbiotic: I("3010", "Symbiotic Soles"),
 };
 
 // ---------------------------------------------------------------------

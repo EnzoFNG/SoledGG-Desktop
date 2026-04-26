@@ -64,12 +64,18 @@ export interface ApiRuneEntry {
   iconUrl?: string | null;
   tree?: string | null;
 }
+export interface ApiSituationalRuneEntry {
+  rune: ApiRuneEntry;
+  when?: string | null;
+  priority: number;
+}
 export interface ApiMatchupRunes {
   primaryTree: string;
   primary: ApiRuneEntry[];
   secondaryTree: string;
   secondary: ApiRuneEntry[];
   shards: string[];
+  situational?: ApiSituationalRuneEntry[] | null;
   winRate?: number | null;
   matches?: number | null;
 }

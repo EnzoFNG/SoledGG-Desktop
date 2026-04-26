@@ -15,6 +15,7 @@ import {
   type ApiPowerSpike,
   type ApiRuneEntry,
   type ApiSituationalEntry,
+  type ApiSituationalRuneEntry,
   type ApiSoloPhase,
   type ApiWaveManagement,
   type BotLaneMatchupGuideView,
@@ -52,6 +53,12 @@ export interface GuideSituationalEntry {
   priority: number;
 }
 
+export interface GuideSituationalRuneEntry {
+  rune: GuideRune;
+  when?: string;
+  priority: number;
+}
+
 export interface GuideBuild {
   starter: GuideItem[];
   core: GuideItem[];
@@ -71,6 +78,7 @@ export interface GuideRunes {
   secondaryTree: string;
   secondary: GuideRune[];
   shards: string[];
+  situational: GuideSituationalRuneEntry[];
   winRatePct?: number;
   matches?: number;
 }
@@ -278,8 +286,17 @@ function mapRunes(r?: ApiMatchupRunes | null): GuideRunes | undefined {
     secondaryTree: r.secondaryTree,
     secondary: r.secondary.map(mapRune),
     shards: r.shards,
+    situational: (r.situational ?? []).map(mapSituationalRuneEntry),
     winRatePct: r.winRate ?? undefined,
     matches: r.matches ?? undefined,
+  };
+}
+
+function mapSituationalRuneEntry(s: ApiSituationalRuneEntry): GuideSituationalRuneEntry {
+  return {
+    rune: mapRune(s.rune),
+    when: s.when ?? undefined,
+    priority: s.priority,
   };
 }
 
