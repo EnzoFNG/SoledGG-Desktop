@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Bell, Globe, Monitor, User } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bell, Globe, Monitor, RefreshCw, User } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionDivider from "../components/SectionDivider";
 import Card from "../components/Card";
@@ -11,10 +11,38 @@ export default function PreferencesPage() {
   const [overlayEnabled, setOverlayEnabled] = useState(true);
   const [notifications, setNotifications] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [appVersion, setAppVersion] = useState<string>("");
+  const [checking, setChecking] = useState(false);
+  const [updateMsg, setUpdateMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const api = (window as any)?.soledgg?.app;
+    api?.getVersion?.().then((v: string) => setAppVersion(v));
+  }, []);
 
   const handleSave = () => {
     setSaved(true);
     window.setTimeout(() => setSaved(false), 1800);
+  };
+
+  const handleCheckForUpdates = async () => {
+    const api = (window as any)?.soledgg?.app;
+    if (!api?.checkForUpdates) return;
+    setChecking(true);
+    setUpdateMsg(null);
+    try {
+      const res = await api.checkForUpdates();
+      if (!res.ok) {
+        setUpdateMsg(res.reason ?? "Não foi possível verificar agora.");
+      } else {
+        setUpdateMsg("Verificando atualizações...");
+      }
+    } catch (err: any) {
+      setUpdateMsg(err?.message ?? "Falha ao verificar atualizações.");
+    } finally {
+      setChecking(false);
+      window.setTimeout(() => setUpdateMsg(null), 4000);
+    }
   };
 
   return (
@@ -94,6 +122,38 @@ export default function PreferencesPage() {
           A interface está em <strong style={{ color: "#fff" }}>Português (BR)</strong>.
           Outros idiomas serão adicionados em breve.
         </p>
+      </Card>
+
+      <Card>
+        <SectionTitle icon={<RefreshCw className="w-4 h-4 text-red-500" strokeWidth={1.5} />}>
+          Atualizações
+        </SectionTitle>
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <div>
+            <p style={{ fontSize: 13, fontWeight: 600, color: "#fff" }}>
+              Versão atual
+            </p>
+            <p
+              style={{
+                fontSize: 11,
+                color: "var(--neutral-500)",
+                marginTop: 2,
+                lineHeight: 1.5,
+              }}
+            >
+              {appVersion ? `SoledGG v${appVersion}` : "Carregando..."}
+              {updateMsg && (
+                <>
+                  <br />
+                  <span style={{ color: "var(--neutral-400)" }}>{updateMsg}</span>
+                </>
+              )}
+            </p>
+          </div>
+          <ActionButton onClick={handleCheckForUpdates} disabled={checking}>
+            {checking ? "Verificando..." : "Verificar atualizações"}
+          </ActionButton>
+        </div>
       </Card>
 
       <div className="flex justify-end">

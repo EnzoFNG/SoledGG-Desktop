@@ -6,6 +6,10 @@ const { autoUpdater } = electronUpdater;
 // Verifica novas versões a cada 2h enquanto o app estiver aberto.
 const CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000;
 
+let configured = false;
+// Origem do último check: 'manual' mostra dialogos extras (ex.: "ja esta na ultima versao").
+let lastCheckSource: "auto" | "manual" = "auto";
+
 export function setupAutoUpdater() {
   if (!app.isPackaged) {
     console.log("[autoUpdater] Pulando em modo de desenvolvimento.");
@@ -14,8 +18,6 @@ export function setupAutoUpdater() {
 
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = true;
-  // Logs do updater vão pra console; aparecem no log do Windows quando
-  // o app é executado a partir de um terminal.
   autoUpdater.logger = console as any;
 
   autoUpdater.on("update-available", async (info) => {
@@ -35,6 +37,18 @@ export function setupAutoUpdater() {
     }
   });
 
+  autoUpdater.on("update-not-available", async (info) => {
+    if (lastCheckSource === "manual") {
+      await dialog.showMessageBox({
+        type: "info",
+        title: "Tudo em dia",
+        message: "Você já está na versão mais recente.",
+        detail: `Versão atual: ${info.version}`,
+        buttons: ["OK"],
+      });
+    }
+  });
+
   autoUpdater.on("update-downloaded", async (info) => {
     const result = await dialog.showMessageBox({
       type: "info",
@@ -50,16 +64,53 @@ export function setupAutoUpdater() {
     }
   });
 
-  autoUpdater.on("error", (err) => {
+  autoUpdater.on("error", async (err) => {
     console.error("[autoUpdater] erro:", err?.message ?? err);
+    if (lastCheckSource === "manual") {
+      await dialog.showMessageBox({
+        type: "error",
+        title: "Falha ao verificar atualizações",
+        message: "Não foi possível verificar atualizações.",
+        detail: err?.message ?? String(err),
+        buttons: ["OK"],
+      });
+    }
   });
 
-  const check = () => {
-    autoUpdater.checkForUpdates().catch((err) => {
-      console.error("[autoUpdater] checkForUpdates error", err);
-    });
-  };
+  configured = true;
 
-  check();
-  setInterval(check, CHECK_INTERVAL_MS);
+  triggerCheck("auto");
+  setInterval(() => triggerCheck("auto"), CHECK_INTERVAL_MS);
+}
+
+function triggerCheck(source: "auto" | "manual") {
+  lastCheckSource = source;
+  autoUpdater.checkForUpdates().catch((err) => {
+    console.error("[autoUpdater] checkForUpdates error", err);
+  });
+}
+
+/**
+ * Disparado pelo botão "Verificar atualizações" na UI.
+ * Em dev (app.isPackaged === false) retorna um payload informando que está
+ * desabilitado para o renderer poder dar feedback ao usuário.
+ */
+export async function checkForUpdatesManual(): Promise<{
+  ok: boolean;
+  reason?: string;
+  currentVersion: string;
+}> {
+  const currentVersion = app.getVersion();
+  if (!app.isPackaged) {
+    return {
+      ok: false,
+      reason: "Disponível apenas no app instalado.",
+      currentVersion,
+    };
+  }
+  if (!configured) {
+    setupAutoUpdater();
+  }
+  triggerCheck("manual");
+  return { ok: true, currentVersion };
 }

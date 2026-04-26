@@ -1,35 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 210 40% 98%;
-    --muted: 222 47% 12%;
-    --muted-foreground: 215 20% 65%;
-    --border: 222 47% 14%;
-    --ring: 217 91% 60%;
+    /* Neutrals */
+    --black: #000000;
+    --white: #FFFFFF;
+    --neutral-950: #0A0A0A;
+    --neutral-900: #171717;
+    --neutral-800: #262626;
+    --neutral-700: #404040;
+    --neutral-600: #525252;
+    --neutral-500: #737373;
+
+    /* Sentinels Red */
+    --red-900: #220107;
+    --red-800: #47010E;
+    --red-700: #750419;
+    --red-600: #B70526;
+    --red-500: #E5062F;
+    --red-400: #EE3A55;
+    --red-300: #F8788C;
+
+    /* Shadcn HSL tokens */
+    --background: 0 0% 9%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 15%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 350 95% 37%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 25%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 350 95% 45%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 350 95% 37%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 350 95% 45%;
+
+    --font-headline: 'Oswald', 'Bebas Neue', sans-serif;
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+
+    /* Phase colors */
+    --phase-early: #22C55E;
+    --phase-mid:   #F59E0B;
+    --phase-late:  #EF4444;
+    --phase-teamfight: #A855F7;
   }
 
   * {
     border-color: hsl(var(--border));
   }
 
+  html, body, #root {
+    height: 100%;
+  }
+
   body {
-    background: hsl(var(--background));
-    color: hsl(var(--foreground));
-    font-family: system-ui, sans-serif;
+    background: var(--neutral-900);
+    color: var(--white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
   }
 }
 
-.container {
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  max-width: 1280px;
+/* Typography utilities */
+.h-display {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 56px;
+  line-height: 0.75;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
 }
+.h-1 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.h-2 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.h-3 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.label-sentinel {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--neutral-950); }
+::-webkit-scrollbar-thumb { background: var(--neutral-700); }
+::-webkit-scrollbar-thumb:hover { background: var(--red-600); }
+
+/* Glow */
+.glow-red {
+  box-shadow: 0 0 24px rgba(229, 6, 47, 0.4);
+}
+
+/* Live pulse */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.live-dot {
+  animation: live-pulse 1.4s ease-in-out infinite;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .live-dot { animation: none; }
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--red-500);
+  outline-offset: 2px;
+}
+
+/* Phase color helpers */
+.bg-phase-early { background-color: var(--phase-early); }
+.bg-phase-mid { background-color: var(--phase-mid); }
+.bg-phase-late { background-color: var(--phase-late); }
+.bg-phase-teamfight { background-color: var(--phase-teamfight); }
+.text-phase-early { color: var(--phase-early); }
+.text-phase-mid { color: var(--phase-mid); }
+.text-phase-late { color: var(--phase-late); }
+.text-phase-teamfight { color: var(--phase-teamfight); }
+
+/* Electron: no text selection on chrome surfaces */
+.no-drag { -webkit-app-region: no-drag; }
+.app-drag { -webkit-app-region: drag; }
+

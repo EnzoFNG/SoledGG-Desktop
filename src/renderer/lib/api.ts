@@ -23,27 +23,125 @@ export interface Champion {
   iconUrl?: string | null;
 }
 
-export interface SoloMatchupGuide {
+// ===== Build / Runes / Mastery shared types =====
+export interface ApiBuildItem {
+  id: string;
+  name: string;
+  iconUrl?: string | null;
+}
+export interface ApiBuildSummonerSpell {
+  id: string;
+  name: string;
+  iconUrl?: string | null;
+}
+export interface ApiMatchupBuild {
+  starter: ApiBuildItem[];
+  core: ApiBuildItem[];
+  boots?: ApiBuildItem | null;
+  situational: ApiBuildItem[];
+  summoners: ApiBuildSummonerSpell[];
+  skillPriority: string[];
+  skillOrder: string[];
+  winRate?: number | null;
+  matches?: number | null;
+}
+export interface ApiRuneEntry {
+  id: string;
+  name: string;
+  iconUrl?: string | null;
+  tree?: string | null;
+}
+export interface ApiMatchupRunes {
+  primaryTree: string;
+  primary: ApiRuneEntry[];
+  secondaryTree: string;
+  secondary: ApiRuneEntry[];
+  shards: string[];
+  winRate?: number | null;
+  matches?: number | null;
+}
+export interface ApiMatchupMasterySection {
+  title: string;
+  content: string;
+  bullets: string[];
+}
+
+// ===== Solo guides =====
+export interface ApiSoloPhase {
+  id: string;
+  phaseType: string;
+  title: string;
+  description: string;
+  keyPoints: string[];
+  commonMistakes: string[];
+  comboSequence?: string | null;
+  itemTip?: string | null;
+  sortOrder: number;
+}
+
+export interface SoloMatchupGuideListItem {
   id: string;
   championId: string;
+  championRiotKey: string;
+  championName: string;
   enemyChampionId: string;
+  enemyChampionRiotKey: string;
+  enemyChampionName: string;
   role: string;
   patch: string;
   difficulty: number;
+  winRate?: number | null;
   status: string;
   version: number;
 }
 
-export interface BotLaneMatchupGuide {
+export interface SoloMatchupGuideView extends SoloMatchupGuideListItem {
+  summary: string;
+  pickRate?: number | null;
+  isReviewedByExpert: boolean;
+  build?: ApiMatchupBuild | null;
+  runes?: ApiMatchupRunes | null;
+  masterySections: ApiMatchupMasterySection[];
+  tips: string[];
+  phases: ApiSoloPhase[];
+}
+
+// ===== Bot lane guides =====
+export interface ApiBotLanePhase extends ApiSoloPhase {
+  adcFocus?: string | null;
+  supportFocus?: string | null;
+}
+
+export interface BotLaneMatchupGuideListItem {
   id: string;
   allyAdcId: string;
+  allyAdcRiotKey: string;
+  allyAdcName: string;
   allySupportId: string;
+  allySupportRiotKey: string;
+  allySupportName: string;
   enemyAdcId: string;
+  enemyAdcRiotKey: string;
+  enemyAdcName: string;
   enemySupportId: string;
+  enemySupportRiotKey: string;
+  enemySupportName: string;
   patch: string;
   difficulty: number;
+  winRate?: number | null;
   status: string;
   version: number;
+}
+
+export interface BotLaneMatchupGuideView extends BotLaneMatchupGuideListItem {
+  summary: string;
+  pickRate?: number | null;
+  isReviewedByExpert: boolean;
+  build?: ApiMatchupBuild | null;
+  runes?: ApiMatchupRunes | null;
+  masterySections: ApiMatchupMasterySection[];
+  tips: string[];
+  phases: ApiBotLanePhase[];
 }
 
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<MainResponse<T>> {
@@ -55,12 +153,54 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<Mai
   return (await res.json()) as MainResponse<T>;
 }
 
-export const listChampions = (page = 1, pageSize = 50) =>
+export async function tryApiFetch<T>(path: string, init?: RequestInit): Promise<MainResponse<T> | null> {
+  const res = await fetch(`${API_URL}${path}`, {
+    headers: { "Content-Type": "application/json" },
+    ...init,
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Falha ao chamar ${path}: ${res.status}`);
+  return (await res.json()) as MainResponse<T>;
+}
+
+export const listChampions = (page = 1, pageSize = 200) =>
   apiFetch<PaginatedResponse<Champion>>(`/api/champions?page=${page}&pageSize=${pageSize}`);
 
-export const listSoloMatchupGuides = (page = 1, pageSize = 20) =>
-  apiFetch<PaginatedResponse<SoloMatchupGuide>>(`/api/solo-matchup-guides?page=${page}&pageSize=${pageSize}`);
+export const lookupChampionByKey = (riotKey: string) =>
+  tryApiFetch<Champion>(`/api/champions/by-key/${encodeURIComponent(riotKey)}`);
 
-export const listBotLaneMatchupGuides = (page = 1, pageSize = 20) =>
-  apiFetch<PaginatedResponse<BotLaneMatchupGuide>>(`/api/bot-lane-matchup-guides?page=${page}&pageSize=${pageSize}`);
+export const listSoloMatchupGuides = (page = 1, pageSize = 50) =>
+  apiFetch<PaginatedResponse<SoloMatchupGuideListItem>>(
+    `/api/solo-matchup-guides?page=${page}&pageSize=${pageSize}`,
+  );
+
+export const viewSoloMatchupGuide = (id: string) =>
+  apiFetch<SoloMatchupGuideView>(`/api/solo-matchup-guides/${id}`);
+
+export const lookupSoloMatchupGuide = (
+  championRiotKey: string,
+  enemyChampionRiotKey: string,
+  role: string,
+) =>
+  tryApiFetch<SoloMatchupGuideView>(
+    `/api/solo-matchup-guides/by-matchup?championRiotKey=${encodeURIComponent(championRiotKey)}&enemyChampionRiotKey=${encodeURIComponent(enemyChampionRiotKey)}&role=${encodeURIComponent(role)}`,
+  );
+
+export const listBotLaneMatchupGuides = (page = 1, pageSize = 50) =>
+  apiFetch<PaginatedResponse<BotLaneMatchupGuideListItem>>(
+    `/api/bot-lane-matchup-guides?page=${page}&pageSize=${pageSize}`,
+  );
+
+export const viewBotLaneMatchupGuide = (id: string) =>
+  apiFetch<BotLaneMatchupGuideView>(`/api/bot-lane-matchup-guides/${id}`);
+
+export const lookupBotLaneMatchupGuide = (
+  allyAdcRiotKey: string,
+  allySupportRiotKey: string,
+  enemyAdcRiotKey: string,
+  enemySupportRiotKey: string,
+) =>
+  tryApiFetch<BotLaneMatchupGuideView>(
+    `/api/bot-lane-matchup-guides/by-matchup?allyAdcRiotKey=${encodeURIComponent(allyAdcRiotKey)}&allySupportRiotKey=${encodeURIComponent(allySupportRiotKey)}&enemyAdcRiotKey=${encodeURIComponent(enemyAdcRiotKey)}&enemySupportRiotKey=${encodeURIComponent(enemySupportRiotKey)}`,
+  );
 
