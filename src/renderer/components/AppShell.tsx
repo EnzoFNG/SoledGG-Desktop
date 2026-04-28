@@ -6,6 +6,8 @@ import {
   ChevronRight,
   Crown,
   Home,
+  LogIn,
+  LogOut,
   Monitor,
   Settings,
   Shield,
@@ -17,17 +19,18 @@ import Logo from "./Logo";
 import TitleBar from "./TitleBar";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Footer from "./Footer";
+import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
-  { path: "/", label: "Início", icon: Home },
-  { path: "/solo-lane", label: "Solo Lane", icon: Swords },
-  { path: "/bot-lane", label: "Bot Lane", icon: Users },
-  { path: "/guides", label: "Guias", icon: BookOpen },
-  { path: "/overlay", label: "Overlay", icon: Monitor },
-  { path: "/post-game", label: "Análise", icon: BarChart3 },
-  { path: "/admin", label: "Admin", icon: Shield },
-  { path: "/preferences", label: "Preferências", icon: Settings },
-  { path: "/subscription", label: "Assinatura", icon: Crown },
+  { path: "/", label: "Início", icon: Home, role: null as null | "Admin" | "Expert" },
+  { path: "/solo-lane", label: "Solo Lane", icon: Swords, role: null },
+  { path: "/bot-lane", label: "Bot Lane", icon: Users, role: null },
+  { path: "/guides", label: "Guias", icon: BookOpen, role: null },
+  { path: "/overlay", label: "Overlay", icon: Monitor, role: null },
+  { path: "/post-game", label: "Análise", icon: BarChart3, role: null },
+  { path: "/admin", label: "Admin", icon: Shield, role: "Admin" as const },
+  { path: "/preferences", label: "Preferências", icon: Settings, role: null },
+  { path: "/subscription", label: "Assinatura", icon: Crown, role: null },
 ] as const;
 
 interface AppShellProps {
@@ -37,14 +40,19 @@ interface AppShellProps {
 export default function AppShell({ children }: AppShellProps) {
   const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
+  const { user, role, effectivePlan, status, logout } = useAuth();
 
   // Overlay window uses standalone layout (no shell chrome).
   if (location.pathname.startsWith("/overlay-window")) {
     return <>{children}</>;
   }
 
-  // mock até termos auth
-  const firstName = "Invocador";
+  const isAuthenticated = status === "authenticated";
+  const firstName = isAuthenticated
+    ? user?.username ?? user?.summonerName ?? "Invocador"
+    : "Visitante";
+  const planLabel = effectivePlan === "Premium" ? "PREMIUM" : "FREE";
+  const roleLabel = isAuthenticated ? role ?? "MEMBER" : "GUEST";
 
   return (
     <div
@@ -126,7 +134,7 @@ export default function AppShell({ children }: AppShellProps) {
             collapsed ? "items-center px-0 w-full" : "px-2"
           }`}
         >
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter((i) => !i.role || i.role === role).map((item) => {
             const Icon = item.icon;
             const isActive =
               item.path === "/"
@@ -204,15 +212,19 @@ export default function AppShell({ children }: AppShellProps) {
                   {firstName}
                 </p>
                 <p className="text-neutral-600 truncate" style={{ fontSize: 10 }}>
-                  desktop · beta
+                  {roleLabel.toLowerCase()} · desktop
                 </p>
               </div>
               <span
                 style={{
                   display: "inline-block",
                   padding: "2px 8px",
-                  background: "var(--neutral-700)",
-                  color: "var(--neutral-400)",
+                  background:
+                    effectivePlan === "Premium"
+                      ? "var(--red-600)"
+                      : "var(--neutral-700)",
+                  color:
+                    effectivePlan === "Premium" ? "#fff" : "var(--neutral-400)",
                   fontSize: 9,
                   fontWeight: 700,
                   letterSpacing: "0.1em",
@@ -220,9 +232,50 @@ export default function AppShell({ children }: AppShellProps) {
                   fontFamily: "var(--font-body)",
                 }}
               >
-                FREE
+                {planLabel}
               </span>
             </div>
+          )}
+          {!collapsed && (
+            isAuthenticated ? (
+              <button
+                onClick={() => {
+                  logout().catch(() => undefined);
+                }}
+                className="w-full flex items-center gap-2 px-3 py-2 mt-1 text-neutral-500 hover:text-white transition-colors"
+                title="Sair"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span
+                  style={{
+                    fontWeight: 600,
+                    fontSize: 10,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Sair
+                </span>
+              </button>
+            ) : (
+              <Link
+                to="/auth/login"
+                className="w-full flex items-center gap-2 px-3 py-2 mt-1 text-neutral-500 hover:text-white transition-colors"
+                title="Entrar"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span
+                  style={{
+                    fontWeight: 600,
+                    fontSize: 10,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Entrar
+                </span>
+              </Link>
+            )
           )}
         </div>
       </aside>

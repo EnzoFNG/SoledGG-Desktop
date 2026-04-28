@@ -113,6 +113,8 @@ export interface ApiSoloPhase {
   phaseState: string;
   title: string;
   description: string;
+  /** Resumo curto da fase (1-2 linhas) usado pelo overlay como dica rápida. */
+  summary?: string | null;
   keyPoints: string[];
   commonMistakes: string[];
   comboSequence?: string | null;

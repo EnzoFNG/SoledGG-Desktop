@@ -63,21 +63,31 @@ function buildTipsFromGuide(guide: Guide): {
 } {
   const tips: OverlayShellTip[] = [];
 
-  // Phase-derived tips with explicit level ranges.
+  // Phase-derived tips with explicit level ranges. The phase summary (when
+  // present) becomes the primary tip for that phase, with key points
+  // following as supporting rotation entries.
   for (const phase of guide.phases) {
     const phaseLabel = labelForPhase(phase);
+    const phaseLevel = levelHintForPhase(phase);
+    if (phase.summary && phase.summary.trim().length > 0) {
+      tips.push({
+        text: shorten(phase.summary, 200),
+        phase: phaseLabel,
+        level: phaseLevel,
+      });
+    }
     for (const point of phase.key_points ?? []) {
       tips.push({
         text: shorten(point),
         phase: phaseLabel,
-        level: levelHintForPhase(phase),
+        level: phaseLevel,
       });
     }
     for (const mistake of phase.common_mistakes ?? []) {
       tips.push({
         text: shorten(`Evite: ${mistake}`),
         phase: phaseLabel,
-        level: levelHintForPhase(phase),
+        level: phaseLevel,
         trigger: "gold-behind",
       });
     }
@@ -88,9 +98,16 @@ function buildTipsFromGuide(guide: Guide): {
     tips.push({ text: shorten(t) });
   }
 
-  // Champion-select bullets: prefer summary + first key point of the early phase.
+  // Champion-select bullets: prefer the early-phase summary, then summary,
+  // then the first key point.
   const earlyPhase = guide.phases.find((p) => p.id === "early");
   const preGameTips: OverlayShellTip[] = [];
+  if (earlyPhase?.summary) {
+    preGameTips.push({
+      text: shorten(earlyPhase.summary, 140),
+      trigger: "champ-select",
+    });
+  }
   if (guide.summary) {
     preGameTips.push({
       text: shorten(guide.summary, 110),
@@ -248,9 +265,10 @@ export interface TipSelectionContext {
 /**
  * Picks the most relevant micro-tip for the current match state.
  * Priority order:
- *   1. Forced trigger (champ-select).
+ *   1. Forced trigger (champ-select / item-purchase) -> dedicated pool.
  *   2. Strong gold diff (>= 800g) -> tip flagged with gold-behind/gold-ahead.
- *   3. Level-up trigger -> first tip matching the current phase/level.
+ *   3. Level-up trigger -> rotaciona entre tips da fase atual usando o nível
+ *      como cursor para evitar mostrar sempre a mesma dica.
  *   4. Generic fallback from the pool.
  */
 export function selectTipForState(
@@ -263,6 +281,18 @@ export function selectTipForState(
 
   const phaseId = ctx.level !== undefined ? levelToPhaseId(ctx.level) : undefined;
   const phaseLabel = phaseId ? labelForPhase({ id: phaseId } as GuidePhase) : undefined;
+
+  // Item-purchase: usa dicas da fase atual ou genéricas, com cursor pelo nível.
+  if (ctx.trigger === "item-purchase") {
+    const pool = phaseLabel
+      ? entry.tips.filter((t) => t.phase === phaseLabel)
+      : entry.tips;
+    const list = pool.length > 0 ? pool : entry.tips;
+    if (list.length === 0) return null;
+    const idx = ((ctx.level ?? 1) + list.length) % list.length;
+    const pick = list[idx] ?? list[0];
+    return { ...pick, level: ctx.level, trigger: "item-purchase" };
+  }
 
   // Gold-diff aware tip.
   if (typeof ctx.goldDiff === "number" && Math.abs(ctx.goldDiff) >= 800) {
@@ -282,10 +312,13 @@ export function selectTipForState(
     }
   }
 
-  // Level-up: first tip in the matching phase.
+  // Level-up: rotaciona pelas tips da fase para mostrar variedade conforme
+  // o jogador sobe de nível.
   if (phaseLabel) {
-    const phaseTip = entry.tips.find((t) => t.phase === phaseLabel);
-    if (phaseTip) {
+    const phaseTips = entry.tips.filter((t) => t.phase === phaseLabel);
+    if (phaseTips.length > 0) {
+      const idx = (ctx.level ?? 1) % phaseTips.length;
+      const phaseTip = phaseTips[idx] ?? phaseTips[0];
       return { ...phaseTip, level: ctx.level, trigger: "level-up" };
     }
   }

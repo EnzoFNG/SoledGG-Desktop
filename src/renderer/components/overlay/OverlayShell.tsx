@@ -1,11 +1,18 @@
-import { Lightbulb, Minus, Square, X, Zap } from "lucide-react";
+import { Lightbulb, Minus, Square, Swords, X, Zap } from "lucide-react";
 import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
 
 export interface OverlayShellTip {
   level?: number;
   phase?: string;
   text: string;
-  trigger?: "champ-select" | "level-up" | "gold-behind" | "gold-ahead" | "gold-even";
+  trigger?: "champ-select" | "level-up" | "gold-behind" | "gold-ahead" | "gold-even" | "item-purchase";
+}
+
+export interface OverlayShellMatchup {
+  ally: string;
+  allyRole?: string;
+  enemy?: string;
+  enemyRole?: string;
 }
 
 export interface OverlayShellProps {
@@ -13,14 +20,18 @@ export interface OverlayShellProps {
   statusColor: "green" | "amber" | "gray";
   /** Topbar status label, e.g. "Lvl 6 · 12:34" or "Champion Select". */
   statusBadge?: string;
-  /** Subject of the matchup (e.g. "Ahri vs Zed · Mid"). */
+  /** Backwards-compatible matchup label (deprecated, use `matchup`). */
   matchupLabel?: string;
+  /** Structured matchup (renders ally + Swords icon + enemy). */
+  matchup?: OverlayShellMatchup | null;
   /** Active fast tip (single, accent-styled). */
   activeTip?: OverlayShellTip | null;
   /** Pre-game / champion select micro-tips (2-3 short bullets). */
   preGameTips?: OverlayShellTip[];
   /** Optional placeholder line shown when there is no tip. */
   emptyMessage?: string;
+  /** Optional action slot (rendered below the body, e.g. matchup picker). */
+  actionSlot?: ReactNode;
   /** Window-only handlers — omit in preview. */
   onClose?: () => void;
   onToggleCollapse?: () => void;
@@ -53,9 +64,11 @@ export default function OverlayShell({
   statusColor,
   statusBadge,
   matchupLabel,
+  matchup,
   activeTip,
   preGameTips,
   emptyMessage,
+  actionSlot,
   onClose,
   onToggleCollapse,
   collapsed = false,
@@ -178,10 +191,12 @@ export default function OverlayShell({
           <BodyContent
             statusColor={statusColor}
             matchupLabel={matchupLabel}
+            matchup={matchup}
             activeTip={activeTip}
             preGameTips={preGameTips}
             emptyMessage={emptyMessage}
           />
+          {actionSlot}
         </div>
       )}
     </div>
@@ -191,12 +206,13 @@ export default function OverlayShell({
 function BodyContent({
   statusColor,
   matchupLabel,
+  matchup,
   activeTip,
   preGameTips,
   emptyMessage,
 }: Pick<
   OverlayShellProps,
-  "statusColor" | "matchupLabel" | "activeTip" | "preGameTips" | "emptyMessage"
+  "statusColor" | "matchupLabel" | "matchup" | "activeTip" | "preGameTips" | "emptyMessage"
 >): ReactNode {
   // Idle (no client) — center placeholder.
   if (statusColor === "gray") {
@@ -212,16 +228,53 @@ function BodyContent({
 
   return (
     <>
-      {matchupLabel && (
+      {matchup ? (
         <div
+          className="flex items-center gap-1.5 flex-wrap"
           style={{
-            fontSize: 10,
-            color: "rgba(255,255,255,0.55)",
-            letterSpacing: "0.05em",
+            fontSize: 10.5,
+            color: "rgba(255,255,255,0.85)",
+            letterSpacing: "0.04em",
           }}
         >
-          {matchupLabel}
+          <span style={{ fontWeight: 600 }}>{matchup.ally}</span>
+          {matchup.allyRole && (
+            <span style={{ color: "rgba(255,255,255,0.55)" }}>
+              · {matchup.allyRole.toUpperCase()}
+            </span>
+          )}
+          <Swords
+            className="w-3 h-3"
+            strokeWidth={2}
+            style={{ color: "rgba(239,68,68,0.85)", margin: "0 2px" }}
+          />
+          {matchup.enemy ? (
+            <>
+              <span style={{ fontWeight: 600 }}>{matchup.enemy}</span>
+              {matchup.enemyRole && (
+                <span style={{ color: "rgba(255,255,255,0.55)" }}>
+                  · {matchup.enemyRole.toUpperCase()}
+                </span>
+              )}
+            </>
+          ) : (
+            <span style={{ color: "rgba(255,255,255,0.45)", fontStyle: "italic" }}>
+              inimigo desconhecido
+            </span>
+          )}
         </div>
+      ) : (
+        matchupLabel && (
+          <div
+            style={{
+              fontSize: 10,
+              color: "rgba(255,255,255,0.55)",
+              letterSpacing: "0.05em",
+            }}
+          >
+            {matchupLabel}
+          </div>
+        )
       )}
 
       {preGameTips && preGameTips.length > 0 && (
@@ -273,13 +326,17 @@ function BodyContent({
                 ? "rgba(220,38,38,0.18)"
                 : activeTip.trigger === "gold-ahead"
                   ? "rgba(34,197,94,0.14)"
-                  : "rgba(220,38,38,0.18)",
+                  : activeTip.trigger === "item-purchase"
+                    ? "rgba(59,130,246,0.16)"
+                    : "rgba(220,38,38,0.18)",
             border:
               activeTip.trigger === "gold-behind"
                 ? "1px solid rgba(220,38,38,0.55)"
                 : activeTip.trigger === "gold-ahead"
                   ? "1px solid rgba(34,197,94,0.55)"
-                  : "1px solid rgba(220,38,38,0.55)",
+                  : activeTip.trigger === "item-purchase"
+                    ? "1px solid rgba(59,130,246,0.55)"
+                    : "1px solid rgba(220,38,38,0.55)",
             borderRadius: 4,
           }}
         >
@@ -287,7 +344,11 @@ function BodyContent({
             className="flex items-center gap-1 mb-1"
             style={{
               color:
-                activeTip.trigger === "gold-ahead" ? "#86EFAC" : "#FCA5A5",
+                activeTip.trigger === "gold-ahead"
+                  ? "#86EFAC"
+                  : activeTip.trigger === "item-purchase"
+                    ? "#93C5FD"
+                    : "#FCA5A5",
               fontSize: 9,
               fontWeight: 700,
               letterSpacing: "0.14em",
@@ -301,7 +362,9 @@ function BodyContent({
               ? " · Atrás em gold"
               : activeTip.trigger === "gold-ahead"
                 ? " · À frente"
-                : ""}
+                : activeTip.trigger === "item-purchase"
+                  ? " · Novo item"
+                  : ""}
           </div>
           <p
             style={{
@@ -315,7 +378,7 @@ function BodyContent({
         </div>
       )}
 
-      {!activeTip && (!preGameTips || preGameTips.length === 0) && (
+      {!activeTip && (!preGameTips || preGameTips.length === 0) && emptyMessage && (
         <div
           className="px-2 py-1.5"
           style={{
@@ -335,7 +398,7 @@ function BodyContent({
             }}
           >
             <Lightbulb className="w-2.5 h-2.5" strokeWidth={1.5} />
-            {statusColor === "amber" ? "Cliente detectado" : "Aguardando level up"}
+            Soled.GG
           </div>
           <p
             style={{
@@ -344,10 +407,7 @@ function BodyContent({
               lineHeight: 1.4,
             }}
           >
-            {emptyMessage ??
-              (statusColor === "amber"
-                ? "Aguardando partida começar."
-                : "A próxima dica aparece quando você subir de nível ou seu gold mudar.")}
+            {emptyMessage}
           </p>
         </div>
       )}

@@ -16,6 +16,8 @@ export type GameStatus = {
   level?: number;
   /** Estimativa de gold diff entre o jogador local e seu oponente direto. Positivo = ahead. */
   goldDiff?: number;
+  /** Quantidade de itens equipados pelo jogador local. Usado para disparar dicas de compra. */
+  itemCount?: number;
   lastChecked: number;
 };
 
@@ -206,6 +208,7 @@ async function poll() {
   let enemyChampionName: string | undefined;
   let level: number | undefined;
   let goldDiff: number | undefined;
+  let itemCount: number | undefined;
 
   if (live) {
     inGame = true;
@@ -222,6 +225,9 @@ async function poll() {
         (p: any) => p.summonerName === active,
       );
       championName = me?.championName;
+      if (Array.isArray(me?.items)) {
+        itemCount = me.items.length;
+      }
       if (me?.position && me?.team) {
         const enemyTeam = me.team === "ORDER" ? "CHAOS" : "ORDER";
         const opp = live.allPlayers.find(
@@ -265,6 +271,7 @@ async function poll() {
     enemyChampionName,
     level,
     goldDiff,
+    itemCount,
     lastChecked: Date.now(),
   };
 
@@ -276,10 +283,13 @@ async function poll() {
     next.enemyChampionName !== lastStatus.enemyChampionName ||
     next.gameMode !== lastStatus.gameMode ||
     next.level !== lastStatus.level ||
+    next.itemCount !== lastStatus.itemCount ||
     bucketGold(next.goldDiff) !== bucketGold(lastStatus.goldDiff);
 
   lastStatus = next;
-  if (changed) {
+  // Em jogo, sempre transmitimos para manter o timer (gameTime) atualizado no overlay.
+  // Fora de jogo, transmitimos apenas em mudanças relevantes para evitar re-renders.
+  if (changed || next.inGame) {
     for (const l of listeners) l(next);
   }
 }
@@ -461,6 +471,44 @@ async function championIdToKey(
   if (!id || id <= 0) return undefined;
   await ensureChampionCache(info);
   return championIdCache?.get(id);
+}
+
+/**
+ * Best-effort summoner detection from the LoL client.
+ * Tries the live game API first (works while in match), then falls back
+ * to the LCU summoner endpoint via lockfile. Returns null when the
+ * client is closed or unreachable.
+ */
+export type LcuSummoner = {
+  summonerName: string;
+  summonerLevel?: number;
+  puuid?: string;
+  region?: string;
+};
+
+export async function getLcuSummoner(): Promise<LcuSummoner | null> {
+  // 1) live client: works while in a match.
+  const live = await fetchLiveClient();
+  if (live?.activePlayer?.summonerName) {
+    return { summonerName: String(live.activePlayer.summonerName) };
+  }
+
+  // 2) LCU lockfile path (works while client is open).
+  const info = await readLockfile();
+  if (!info) return null;
+
+  const me = await lcuRequest<any>(info, "/lol-summoner/v1/current-summoner");
+  if (!me?.displayName && !me?.gameName) return null;
+  const region = await lcuRequest<any>(info, "/riotclient/region-locale").catch(
+    () => null,
+  );
+
+  return {
+    summonerName: String(me.displayName ?? me.gameName ?? ""),
+    summonerLevel: typeof me.summonerLevel === "number" ? me.summonerLevel : undefined,
+    puuid: typeof me.puuid === "string" ? me.puuid : undefined,
+    region: typeof region?.region === "string" ? region.region : undefined,
+  };
 }
 
 /**

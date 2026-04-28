@@ -49,5 +49,20 @@ contextBridge.exposeInMainWorld("soledgg", {
         currentVersion: string;
       }>,
   },
+  auth: {
+    save: (token: string) =>
+      ipcRenderer.invoke("auth:save", token) as Promise<boolean>,
+    load: () => ipcRenderer.invoke("auth:load") as Promise<string | null>,
+    clear: () => ipcRenderer.invoke("auth:clear") as Promise<boolean>,
+  },
+  lol: {
+    getSummoner: () =>
+      ipcRenderer.invoke("lol:get-summoner") as Promise<{
+        summonerName: string;
+        summonerLevel?: number;
+        puuid?: string;
+        region?: string;
+      } | null>,
+  },
 });
 

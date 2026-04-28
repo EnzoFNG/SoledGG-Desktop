@@ -12,6 +12,8 @@ export interface GameStatus {
   level?: number;
   /** Estimativa de gold diff entre o jogador local e seu oponente direto. Positivo = ahead. */
   goldDiff?: number;
+  /** Número de itens equipados pelo jogador (usado para detectar compras). */
+  itemCount?: number;
   lastChecked: number;
 }
 

@@ -1,7 +1,8 @@
-import { app, BrowserWindow, globalShortcut, ipcMain, nativeImage, shell } from "electron";
+import { app, BrowserWindow, globalShortcut, ipcMain, nativeImage, safeStorage, shell } from "electron";
 import path from "node:path";
+import { promises as fs } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { startGameDetector, stopGameDetector, getCurrentStatus } from "./gameDetector.js";
+import { startGameDetector, stopGameDetector, getCurrentStatus, getLcuSummoner } from "./gameDetector.js";
 import { setupAutoUpdater, checkForUpdatesManual } from "./autoUpdater.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -81,9 +82,15 @@ function createOverlayWindow() {
   const overlayHash = "#/overlay-window";
   if (VITE_DEV_SERVER_URL) {
     overlayWindow.loadURL(`${VITE_DEV_SERVER_URL}${overlayHash}`);
+    // DEV: DevTools do overlay em janela separada (não rouba foco do overlay).
+    overlayWindow.webContents.openDevTools({ mode: "detach" });
   } else {
     overlayWindow.loadFile(path.join(RENDERER_DIST, "index.html"), {
       hash: "/overlay-window",
+    });
+    // Em produção bloqueia DevTools no overlay também.
+    overlayWindow.webContents.on("devtools-opened", () => {
+      overlayWindow?.webContents.closeDevTools();
     });
   }
 
@@ -134,9 +141,35 @@ function createWindow() {
 
   if (VITE_DEV_SERVER_URL) {
     mainWindow.loadURL(VITE_DEV_SERVER_URL);
+    // DEV: abre DevTools automaticamente em painel lateral.
+    mainWindow.webContents.openDevTools({ mode: "detach" });
   } else {
     mainWindow.loadFile(path.join(RENDERER_DIST, "index.html"));
   }
+
+  // Em produção bloqueamos a abertura de DevTools (mesmo via menu/atalho do
+  // sistema) para garantir que a release não exponha ferramentas de depuração.
+  if (!VITE_DEV_SERVER_URL) {
+    mainWindow.webContents.on("devtools-opened", () => {
+      mainWindow?.webContents.closeDevTools();
+    });
+    return;
+  }
+
+  // DEV apenas: atalhos de DevTools/reload úteis durante o desenvolvimento.
+  mainWindow.webContents.on("before-input-event", (_evt, input) => {
+    if (input.type !== "keyDown") return;
+    const isToggle =
+      input.key === "F12" ||
+      (input.control && input.shift && input.key.toLowerCase() === "i") ||
+      (input.meta && input.alt && input.key.toLowerCase() === "i");
+    if (isToggle) {
+      mainWindow?.webContents.toggleDevTools();
+    }
+    if ((input.control || input.meta) && input.key.toLowerCase() === "r") {
+      mainWindow?.webContents.reload();
+    }
+  });
 }
 
 ipcMain.handle("window:minimize", () => mainWindow?.minimize());
@@ -193,6 +226,52 @@ ipcMain.handle("overlay:get-position", () => {
   const [x, y] = overlayWindow.getPosition();
   return { x, y };
 });
+
+// ---------- Secure auth token storage (Electron safeStorage) ----------
+const AUTH_STORE_PATH = path.join(app.getPath("userData"), "auth.bin");
+
+ipcMain.handle("auth:save", async (_evt, token: string) => {
+  if (typeof token !== "string" || token.length === 0) return false;
+  try {
+    if (safeStorage.isEncryptionAvailable()) {
+      const buf = safeStorage.encryptString(token);
+      await fs.writeFile(AUTH_STORE_PATH, buf);
+    } else {
+      // Fallback: plain text in userData (still scoped to OS user).
+      await fs.writeFile(AUTH_STORE_PATH, Buffer.from(`plain:${token}`, "utf8"));
+    }
+    return true;
+  } catch {
+    return false;
+  }
+});
+
+ipcMain.handle("auth:load", async () => {
+  try {
+    const buf = await fs.readFile(AUTH_STORE_PATH);
+    if (buf.length > 6 && buf.subarray(0, 6).toString("utf8") === "plain:") {
+      return buf.subarray(6).toString("utf8");
+    }
+    if (safeStorage.isEncryptionAvailable()) {
+      return safeStorage.decryptString(buf);
+    }
+    return null;
+  } catch {
+    return null;
+  }
+});
+
+ipcMain.handle("auth:clear", async () => {
+  try {
+    await fs.unlink(AUTH_STORE_PATH);
+  } catch {
+    // ignore
+  }
+  return true;
+});
+
+// ---------- LoL summoner detection ----------
+ipcMain.handle("lol:get-summoner", () => getLcuSummoner());
 
 app.whenReady().then(() => {
   createWindow();

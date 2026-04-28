@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
-import { Bell, Globe, Monitor, RefreshCw, User } from "lucide-react";
+import { Bell, Crown, Globe, Monitor, RefreshCw, Shield, User } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionDivider from "../components/SectionDivider";
 import Card from "../components/Card";
 import { ActionButton, TextField } from "../components/Controls";
+import { useAuth } from "../context/AuthContext";
 
 export default function PreferencesPage() {
-  const [nick, setNick] = useState("");
-  const [region, setRegion] = useState("BR");
+  const { user, effectivePlan, devPlanOverride, setDevPlan, role, devRoleOverride, setDevRole } = useAuth();
+  const [nick, setNick] = useState(user?.summonerName ?? "");
+  const [region, setRegion] = useState(user?.preferredRegion ?? "BR");
   const [overlayEnabled, setOverlayEnabled] = useState(true);
   const [notifications, setNotifications] = useState(true);
   const [saved, setSaved] = useState(false);
@@ -62,8 +64,8 @@ export default function PreferencesPage() {
         </SectionTitle>
 
         <div className="grid gap-4 md:grid-cols-2 mt-4">
-          <TextField label="Nome" value="Invocador" disabled />
-          <TextField label="Email" value="invocador@soled.gg" disabled />
+          <TextField label="Nome" value={user?.username ?? "Visitante"} disabled />
+          <TextField label="Email" value={user?.email ?? "—"} disabled />
           <TextField
             label="Nickname no LoL"
             value={nick}
@@ -78,6 +80,46 @@ export default function PreferencesPage() {
           />
         </div>
       </Card>
+
+      {import.meta.env.DEV ? (
+        <Card>
+          <SectionTitle icon={<Crown className="w-4 h-4 text-red-500" strokeWidth={1.5} />}>
+            DEV - Trocar plano
+          </SectionTitle>
+          <p style={{ fontSize: 12, color: "var(--neutral-500)", marginTop: 8, lineHeight: 1.6 }}>
+            Usado apenas em desenvolvimento para testar fluxos free/premium sem mudar a conta no backend. Plano efetivo: <strong style={{ color: "#fff" }}>{effectivePlan}</strong>{devPlanOverride ? " (override DEV)" : ""}.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <ActionButton onClick={() => setDevPlan("Free")} disabled={effectivePlan === "Free" && devPlanOverride === "Free"}>Forcar Free</ActionButton>
+            <ActionButton onClick={() => setDevPlan("Premium")} disabled={effectivePlan === "Premium" && devPlanOverride === "Premium"}>Forcar Premium</ActionButton>
+          </div>
+        </Card>
+      ) : null}
+
+      {import.meta.env.DEV ? (
+        <Card>
+          <SectionTitle icon={<Shield className="w-4 h-4 text-red-500" strokeWidth={1.5} />}>
+            DEV - Acesso Admin
+          </SectionTitle>
+          <p style={{ fontSize: 12, color: "var(--neutral-500)", marginTop: 8, lineHeight: 1.6 }}>
+            Apenas em desenvolvimento. Ativa a role <strong style={{ color: "#fff" }}>Admin</strong> na UI para liberar a aba Admin sem alterar o backend. Role efetiva: <strong style={{ color: "#fff" }}>{role ?? "—"}</strong>{devRoleOverride ? " (override DEV)" : ""}.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <ActionButton
+              onClick={() => setDevRole("Admin")}
+              disabled={devRoleOverride === "Admin"}
+            >
+              Ativar Admin
+            </ActionButton>
+            <ActionButton
+              onClick={() => setDevRole(null)}
+              disabled={devRoleOverride === null}
+            >
+              Desativar
+            </ActionButton>
+          </div>
+        </Card>
+      ) : null}
 
       <Card>
         <SectionTitle icon={<Monitor className="w-4 h-4 text-red-500" strokeWidth={1.5} />}>

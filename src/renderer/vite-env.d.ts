@@ -16,12 +16,31 @@ interface SoledGGWindowApi {
   onMaximizeChanged: (cb: (maximized: boolean) => void) => () => void;
 }
 
+interface SoledGGAuthApi {
+  save: (token: string) => Promise<boolean>;
+  load: () => Promise<string | null>;
+  clear: () => Promise<boolean>;
+}
+
+interface SoledGGLolSummoner {
+  summonerName: string;
+  summonerLevel?: number;
+  puuid?: string;
+  region?: string;
+}
+
+interface SoledGGLolApi {
+  getSummoner: () => Promise<SoledGGLolSummoner | null>;
+}
+
 interface SoledGGBridge {
   platform: NodeJS.Platform;
   versions: NodeJS.ProcessVersions;
   send: (channel: string, payload: unknown) => void;
   invoke: (channel: string, payload: unknown) => Promise<unknown>;
   window: SoledGGWindowApi;
+  auth?: SoledGGAuthApi;
+  lol?: SoledGGLolApi;
 }
 
 declare global {

@@ -93,6 +93,8 @@ export interface GuidePhase {
   id: PhaseId;
   state: PhaseState;
   description: string;
+  /** Resumo curto da fase (1-2 linhas) usado como dica rápida no overlay. */
+  summary?: string;
   key_points: string[];
   common_mistakes: string[];
   combo_sequence?: string;
@@ -313,6 +315,7 @@ function mapSoloPhase(p: ApiSoloPhase): GuidePhase {
     id: mapPhaseId(p.phaseType),
     state: mapPhaseState(p.phaseState),
     description: p.description,
+    summary: p.summary ?? undefined,
     key_points: p.keyPoints ?? [],
     common_mistakes: p.commonMistakes ?? [],
     combo_sequence: p.comboSequence ?? undefined,
@@ -603,13 +606,59 @@ export function getFastTipForLevel(guide: Guide | undefined | null, level: numbe
   };
 }
 
-// Normaliza nome vindo do Live Client (ex.: "MissFortune") para o
-// Riot key usado no backend (ex.: "MissFortune" se mantém; "MonkeyKing" -> "Wukong").
+// Normaliza nome vindo do Live Client (ex.: "Kai'Sa", "Lee Sin", "Miss Fortune")
+// para o Riot key usado no backend e nos mocks (ex.: "Kaisa", "LeeSin",
+// "MissFortune"). Também cobre overrides como "MonkeyKing" -> "Wukong" e
+// já aceita aliases que cheguem normalizados.
 const LIVE_NAME_OVERRIDES: Record<string, string> = {
   MonkeyKing: "Wukong",
+  Wukong: "Wukong",
+  "Aurelion Sol": "AurelionSol",
+  "Cho'Gath": "Chogath",
+  Chogath: "Chogath",
+  "Dr. Mundo": "DrMundo",
+  DrMundo: "DrMundo",
+  "Jarvan IV": "JarvanIV",
+  JarvanIV: "JarvanIV",
+  "Kai'Sa": "Kaisa",
+  Kaisa: "Kaisa",
+  "Kha'Zix": "Khazix",
+  Khazix: "Khazix",
+  "Kog'Maw": "KogMaw",
+  KogMaw: "KogMaw",
+  LeBlanc: "Leblanc",
+  Leblanc: "Leblanc",
+  "Lee Sin": "LeeSin",
+  LeeSin: "LeeSin",
+  "Master Yi": "MasterYi",
+  MasterYi: "MasterYi",
+  "Miss Fortune": "MissFortune",
+  MissFortune: "MissFortune",
+  "Nunu & Willump": "Nunu",
+  Nunu: "Nunu",
+  "Rek'Sai": "RekSai",
+  RekSai: "RekSai",
+  "Renata Glasc": "Renata",
+  Renata: "Renata",
+  Shyvana: "Shyvana",
+  "Tahm Kench": "TahmKench",
+  TahmKench: "TahmKench",
+  "Twisted Fate": "TwistedFate",
+  TwistedFate: "TwistedFate",
+  "Vel'Koz": "Velkoz",
+  Velkoz: "Velkoz",
+  "Xin Zhao": "XinZhao",
+  XinZhao: "XinZhao",
 };
 
 export function liveClientNameToRiotKey(name?: string): string | undefined {
   if (!name) return undefined;
-  return LIVE_NAME_OVERRIDES[name] ?? name;
+  const trimmed = name.trim();
+  if (!trimmed) return undefined;
+  const direct = LIVE_NAME_OVERRIDES[trimmed];
+  if (direct) return direct;
+  // Fallback genérico: remove apóstrofos, pontos, espaços e mantém o restante
+  // como o Riot key (funciona para "Garen" -> "Garen", "Aatrox" -> "Aatrox",
+  // assim como "Bel'Veth" -> "BelVeth").
+  return trimmed.replace(/['.\s]/g, "");
 }
